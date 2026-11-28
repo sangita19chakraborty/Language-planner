@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3-Month Language Planner</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'><link href='https://fonts.googleapis.com/css2?family=Shrikhand&family=Yellowtail&family=Abril+Fatface&family=UnifrakturCook:wght@700&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&family=Zen+Maru+Gothic:wght@500;700&family=Outfit:wght@500;700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Lora:wght@400;600&family=Noto+Serif+JP:wght@500;700&family=Caveat+Brush&family=Patrick+Hand&family=Special+Elite&family=Courier+Prime:wght@400;700&family=Noto+Sans+KR:wght@500;700&display=swap' rel='stylesheet'>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#1f1d1a;--mu:#6b665e;--bd:#e4dfd5;--jp:#c0392b;--fr:#2c5fa8;--de:#b8860b;--ac:#2f6f5e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--card:#222120;--tx:#eeeae3;--mu:#a29c91;--bd:#38352f;--jp:#ef7d6f;--fr:#7ea6e6;--de:#e2b94a;--ac:#6fc4ad}}
+:root[data-theme="dark"]{--bg:#171614;--card:#222120;--tx:#eeeae3;--mu:#a29c91;--bd:#38352f;--jp:#ef7d6f;--fr:#7ea6e6;--de:#e2b94a;--ac:#6fc4ad}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 8px}
+.sub{color:var(--mu);margin:0 0 14px}
+.note{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0;align-items:center}
+button,input[type=date]{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sec{display:none}.sec.on{display:block}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--card);border:1px solid var(--bd)}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top;font-size:14px}
+th{background:var(--bg);font-size:13px}
+.jp{color:var(--jp)}.fr{color:var(--fr)}.de{color:var(--de)}
+th.jp,th.fr,th.de{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}
+.card h3{margin:0 0 6px;font-size:16px}.card h4{margin:10px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.card ul{margin:0;padding-left:18px}.card li{margin:3px 0;font-size:14px}
+a{color:var(--ac)}
+.edit [contenteditable]{outline:1px dashed var(--bd)}
+.edit .card,.edit td{background:color-mix(in srgb,var(--ac) 5%,var(--card))}
+input[type=checkbox]{margin-right:6px;accent-color:var(--ac)}
+.small{font-size:12px;color:var(--mu)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+#app>.sec{grid-column:1}
+#app>aside{grid-column:2;grid-row:1/span 20;position:sticky;top:10px}
+aside h3{margin:0 0 6px;font-size:16px}aside ul{list-style:none;padding:0;margin:0}aside li{margin:5px 0;font-size:14px}
+@media (max-width:820px){#app{grid-template-columns:minmax(0,1fr)}#app>aside{grid-column:1;grid-row:auto;position:static}}
+@media print{nav,.noprint{display:none}.sec{display:block!important}}
+h1,h2,.digits{font-family:Fraunces,Georgia,serif}
+h1{font-size:34px;letter-spacing:-.5px}
+body{background:radial-gradient(800px 380px at 0% -5%,color-mix(in srgb,var(--jp) 14%,transparent),transparent),radial-gradient(800px 380px at 100% 0,color-mix(in srgb,var(--fr) 14%,transparent),transparent),var(--bg)}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);border-radius:16px}
+button{transition:transform .1s,background .2s}button:active{transform:scale(.96)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:22px}
+@media (max-width:620px){.hero{grid-template-columns:1fr;justify-items:center}}
+.ring{position:relative;width:220px;height:220px}.ring svg{transform:rotate(-90deg)}.ring circle{transition:stroke-dashoffset .3s linear}
+.ring .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.digits{font-size:46px;font-variant-numeric:tabular-nums;line-height:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.chip{border-radius:999px;padding:8px 18px;border:2px solid var(--bd);font-weight:600}
+.chip.sel{color:var(--bg);border-color:transparent}.chip.JP.sel{background:var(--jp)}.chip.FR.sel{background:var(--fr)}.chip.DE.sel{background:var(--de)}
+.chips button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.heat{display:grid;grid-template-columns:34px repeat(7,1fr);gap:6px}
+.cell{aspect-ratio:1.25;border-radius:10px;border:1px solid var(--bd);font-size:12px;padding:4px 6px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.cell.today{outline:2px solid var(--ac)}.cell.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 45%,transparent)}
+.dots{display:flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%}
+.chip.IT.sel{background:var(--ac)}
+.fcwrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}
+.flip{perspective:1000px;width:min(100%,380px);height:300px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--c) 22%,var(--card)))}
+.face.b{transform:rotateY(180deg)}
+.face .em{font-size:96px;line-height:1}.face img{max-width:200px;max-height:150px;border-radius:14px;object-fit:cover}
+.face .w{font-family:Fraunces,Georgia,serif;font-size:36px}
+.rate{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pin{display:block;text-decoration:none;color:var(--tx);border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--card);transition:transform .15s}
+.pin:hover{transform:translateY(-3px)}
+.pin .ph{height:90px;display:grid;place-content:center;font-size:36px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,var(--card)),color-mix(in srgb,var(--c) 8%,var(--card)))}
+.pin .t{padding:10px 12px;font-size:13px}
+.pin a{color:var(--tx);text-decoration:none}.pin .t a{font-weight:600}.pin .t button{padding:2px 8px;margin-left:6px}
+#today{--t:#e76f51}#mcal{--t:#3b82c4}#fc{--t:#8e5bd6}#pin{--t:#ec6fa5}#notes{--t:#2e9e6b}#plan{--t:#f08c1a}#cal{--t:#14a3a3}#res{--t:#5c6bc0}#ws{--t:#d9a400}#mock{--t:#d64545}#log{--t:#14a3a3}
+.sec h2{border-left:6px solid var(--t,var(--ac));padding-left:10px}
+.sec th{background:color-mix(in srgb,var(--t,var(--ac)) 20%,var(--card))}
+.sec .card{border-top:4px solid color-mix(in srgb,var(--t,var(--ac)) 80%,transparent)}
+nav{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:8px 10px}
+nav [data-t]{border-color:color-mix(in srgb,var(--t) 55%,var(--bd))}
+nav [data-t].on{background:var(--t);border-color:var(--t);color:#fff}
+nav [data-t='today']{--t:#e76f51}nav [data-t='mcal']{--t:#3b82c4}nav [data-t='fc']{--t:#8e5bd6}nav [data-t='pin']{--t:#ec6fa5}nav [data-t='notes']{--t:#2e9e6b}nav [data-t='plan']{--t:#f08c1a}nav [data-t='cal']{--t:#14a3a3}nav [data-t='res']{--t:#5c6bc0}nav [data-t='ws']{--t:#d9a400}nav [data-t='mock']{--t:#d64545}nav [data-t='log']{--t:#14a3a3}
+.note{background:linear-gradient(120deg,color-mix(in srgb,var(--jp) 14%,var(--card)),color-mix(in srgb,var(--fr) 14%,var(--card)),color-mix(in srgb,var(--de) 16%,var(--card)))}
+h1{color:var(--jp)}
+body{background:radial-gradient(700px 360px at 0% -5%,color-mix(in srgb,var(--jp) 22%,transparent),transparent),radial-gradient(700px 360px at 100% 0,color-mix(in srgb,var(--fr) 22%,transparent),transparent),radial-gradient(800px 420px at 50% 105%,color-mix(in srgb,var(--de) 20%,transparent),transparent),var(--bg)}
+.nt-bar{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--card)}
+.nt-bar button,.nt-bar select{min-height:40px;min-width:40px}
+.nt-bar button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.nt-bar input[type=text],.nt-bar input:not([type]){font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+.nt-bar select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px}
+.sw{width:30px;height:30px;min-width:30px!important;min-height:30px!important;border-radius:50%;padding:0;border:2px solid var(--bd)}.sw.sel{outline:3px solid var(--ac);outline-offset:2px}
+.nt-wrap{position:relative;width:min(100%,840px);aspect-ratio:3/4;margin:14px auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.nt-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+#ni{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#nl{pointer-events:none;opacity:.35}
+:root{--bg:#f4ece0;--card:#fffaf1;--tx:#2a2420;--mu:#7a6d60;--bd:#dccfbb;--jp:#d6452f;--fr:#3b5bdb;--de:#d99a1e;--ac:#8a3b5c;--sticky:#fdf0a0}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--bg:#1d1916;--card:#2a2420;--tx:#f3e9dc;--mu:#b3a595;--bd:#4a3f36;--jp:#ff8a70;--fr:#8fa6ff;--de:#f0bd52;--ac:#f0a6c4;--sticky:#5e5224}}
+:root[data-theme='dark']{--bg:#1d1916;--card:#2a2420;--tx:#f3e9dc;--mu:#b3a595;--bd:#4a3f36;--jp:#ff8a70;--fr:#8fa6ff;--de:#f0bd52;--ac:#f0a6c4;--sticky:#5e5224}
+body{font-family:Nunito,system-ui,sans-serif;background:radial-gradient(color-mix(in srgb,var(--tx) 14%,transparent) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(700px 360px at 0% -5%,color-mix(in srgb,var(--jp) 18%,transparent),transparent),radial-gradient(700px 360px at 100% 0,color-mix(in srgb,var(--fr) 18%,transparent),transparent),var(--bg)}
+h1{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:40px;line-height:1.15;color:var(--jp);text-shadow:3px 3px 0 color-mix(in srgb,var(--fr) 35%,transparent)}
+.sec h2{font-family:Yellowtail,cursive;font-weight:400;font-size:40px;line-height:1.1;border-left:0;padding-left:0;color:var(--t,var(--ac));text-decoration:underline wavy color-mix(in srgb,var(--t,var(--ac)) 45%,transparent) 2px;text-underline-offset:7px}
+#detail h3,#pinbox h3{font-family:Yellowtail,cursive!important;font-weight:400;font-size:30px}
+.digits{font-family:'Abril Fatface',Georgia,serif}
+.face .w{font-family:'Zen Maru Gothic',Nunito,sans-serif;font-weight:700}
+.sub{font-family:Caveat,cursive;font-size:21px;color:var(--mu)}
+button{font-weight:700;border:2px solid color-mix(in srgb,var(--tx) 65%,transparent);box-shadow:2px 3px 0 color-mix(in srgb,var(--tx) 22%,transparent);border-radius:12px 14px 12px 15px/15px 12px 14px 12px}
+button:active{box-shadow:0 0 0;transform:translate(2px,3px)}
+.note{background:var(--sticky);border:0;border-left:0;border-radius:4px 4px 26px 4px/4px 4px 14px 4px;box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(-.6deg);font-family:Caveat,cursive;font-size:21px;line-height:1.3;position:relative;margin-top:20px}
+.note::before{content:'';position:absolute;top:-11px;left:50%;width:76px;height:22px;transform:translateX(-50%) rotate(2deg);background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/10px 10px,#f4a6c8;opacity:.92}
+#today{--tape:radial-gradient(circle,#fff 2.2px,transparent 2.6px) 0 0/12px 12px,#f4a6c8}
+#mcal{--tape:repeating-linear-gradient(45deg,#3b5bdb 0 6px,#cfd9ff 6px 12px)}
+#fc{--tape:linear-gradient(90deg,rgba(255,255,255,.4) 50%,transparent 50%) 0 0/12px 12px,linear-gradient(rgba(255,255,255,.4) 50%,transparent 50%) 0 0/12px 12px,#a98be0}
+#pin{--tape:radial-gradient(circle,#fff 2.2px,transparent 2.6px) 0 0/12px 12px,#f0c23a}
+#notes{--tape:repeating-linear-gradient(-45deg,#7a8c1e 0 6px,#d8e09a 6px 12px)}
+#plan,#cal,#res,#ws,#mock,#log{--tape:linear-gradient(90deg,rgba(255,255,255,.35) 50%,transparent 50%) 0 0/12px 12px,linear-gradient(rgba(255,255,255,.35) 50%,transparent 50%) 0 0/12px 12px,#e9a35c}
+.sec>.card:not(.nt-bar),.grid>.card{position:relative}
+.sec>.card:not(.nt-bar)::before,.grid>.card::before{content:'';position:absolute;top:-11px;left:24px;width:92px;height:24px;transform:rotate(-3deg);background:var(--tape,#f4a6c8);opacity:.92;z-index:1;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.grid>.card:nth-child(even)::before{left:auto;right:24px;transform:rotate(3deg)}
+.hero::after,#app>aside::after{content:'';position:absolute;top:-18px;right:34px;width:46px;height:34px;border-radius:10px 10px 5px 5px;background:radial-gradient(circle at 50% 36%,var(--bg) 0 7px,transparent 8px),linear-gradient(145deg,#9bb06a,#566a34);box-shadow:0 2px 4px rgba(0,0,0,.28);z-index:2}
+#app>aside::after{background:radial-gradient(circle at 50% 36%,var(--bg) 0 7px,transparent 8px),linear-gradient(145deg,#6a6460,#1f1d1c)}
+.pin:nth-child(odd){transform:rotate(-1.2deg)}.pin:nth-child(even){transform:rotate(1deg)}.pin:hover{transform:rotate(0) translateY(-3px)}
+.pin .ph{background:linear-gradient(90deg,rgba(255,255,255,.28) 50%,transparent 50%) 0 0/16px 16px,linear-gradient(rgba(255,255,255,.28) 50%,transparent 50%) 0 0/16px 16px,color-mix(in srgb,var(--c) 40%,var(--card))}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.mp{--mc:var(--m);background:var(--card);border-radius:14px;padding:6px 6px 4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']) .mp{--mc:color-mix(in srgb,var(--m) 40%,#fff)}}
+:root[data-theme='dark'] .mp{--mc:color-mix(in srgb,var(--m) 40%,#fff)}
+.mp h3{margin:0 0 8px;font-weight:400;line-height:1.05;color:var(--mc)}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border:4px solid var(--mc);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:8px}
+.mgrid .hd{font-size:10px;font-weight:800;color:var(--mc);text-align:center;text-transform:uppercase}
+.mgrid .cell{aspect-ratio:1;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--mc) 40%,transparent);font-size:11px;font-weight:700;padding:3px 4px}
+:root{--fb:Nunito,system-ui,sans-serif;--fh:Shrikhand,Georgia,serif;--fs:Yellowtail,cursive;--fd:'Abril Fatface',Georgia,serif;--fc:Caveat,cursive;--fj:'Zen Maru Gothic';--h1s:40px;--h1w:400;--h1sh:3px 3px 0 color-mix(in srgb,var(--fr) 35%,transparent);--h2s:40px;--h2w:400;--h2i:normal;--subs:21px}
+html[data-font='clean']{--fb:Inter,system-ui,sans-serif;--fh:Outfit,Inter,sans-serif;--fs:Outfit,Inter,sans-serif;--fd:Outfit,Inter,sans-serif;--fc:Inter,sans-serif;--h1s:34px;--h1w:700;--h1sh:none;--h2s:28px;--h2w:700;--h2i:normal;--subs:14px}
+html[data-font='serif']{--fb:Lora,Georgia,serif;--fh:'Playfair Display',Georgia,serif;--fs:'Cormorant Garamond',Georgia,serif;--fd:'Playfair Display',Georgia,serif;--fc:'Cormorant Garamond',Georgia,serif;--fj:'Noto Serif JP';--h1s:38px;--h1w:600;--h1sh:none;--h2s:36px;--h2w:600;--h2i:italic;--subs:19px}
+html[data-font='hand']{--fb:'Patrick Hand',Nunito,sans-serif;--fh:'Caveat Brush',cursive;--fs:Caveat,cursive;--fd:'Patrick Hand',cursive;--fc:Caveat,cursive;--h1s:48px;--h1w:400;--h1sh:2px 2px 0 color-mix(in srgb,var(--fr) 30%,transparent);--h2s:38px;--h2w:700;--h2i:normal;--subs:22px}
+html[data-font='type']{--fb:'Courier Prime',monospace;--fh:'Special Elite',monospace;--fs:'Special Elite',monospace;--fd:'Special Elite',monospace;--fc:'Courier Prime',monospace;--h1s:30px;--h1w:400;--h1sh:none;--h2s:26px;--h2w:400;--h2i:normal;--subs:14px}
+body{font-family:var(--fb)}
+h1{font-family:var(--fh);font-size:var(--h1s);font-weight:var(--h1w);text-shadow:var(--h1sh)}
+.sec h2{font-family:var(--fs);font-size:var(--h2s);font-weight:var(--h2w);font-style:var(--h2i)}
+#detail h3,#pinbox h3{font-family:var(--fs)!important;font-size:calc(var(--h2s)*.75);font-weight:var(--h2w);font-style:var(--h2i)}
+.digits{font-family:var(--fd)}
+.face .w{font-family:var(--fj),'Noto Sans KR',Nunito,sans-serif}
+.sub,.note{font-family:var(--fc);font-size:var(--subs)}
+html[data-font]:not([data-font='retro']) .mp h3{font-family:var(--fs)!important;font-size:32px!important;font-style:var(--h2i)}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){color-scheme:dark}}
+:root[data-theme='dark'],:root[data-theme='night']{color-scheme:dark}
+:root[data-theme='light']{color-scheme:light}
+:root[data-theme='night']{--bg:#0a0c14;--card:#131826;--tx:#d8cdbd;--mu:#8d8679;--bd:#252b3d;--jp:#e0806d;--fr:#8095e8;--de:#d8aa4c;--ac:#c58aa8;--sticky:#3d3920}
+:root[data-theme='night'] .mp{--mc:color-mix(in srgb,var(--m) 40%,#fff)}
+:root[data-theme='night'] body{background:radial-gradient(color-mix(in srgb,var(--tx) 10%,transparent) 1px,transparent 1.4px) 0 0/26px 26px,radial-gradient(800px 420px at 50% -10%,rgba(90,110,190,.22),transparent),var(--bg)}
+:root[data-theme='night'] .sec>.card::before,:root[data-theme='night'] .grid>.card::before{opacity:.5;filter:saturate(.7)}
+:root[data-theme='night'] .note{box-shadow:none}
+html[data-decor='off'] .sec>.card::before,html[data-decor='off'] .grid>.card::before,html[data-decor='off'] .hero::after,html[data-decor='off'] #app>aside::after,html[data-decor='off'] .note::before{display:none}
+nav{position:relative}
+#stylep{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:min(340px,100%);padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+#stylep[hidden]{display:none}
+#stylep h4{margin:10px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+#stylep h4:first-child{margin-top:0}
+#stylep .chips{margin:0}
+#stylep button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+html[data-view='laptop'] main{max-width:1560px;padding:24px 36px 60px}
+html[data-view='laptop'] #app{grid-template-columns:minmax(0,1fr) 320px}
+html[data-view='laptop'] body{font-size:16px}
+html[data-view='laptop'] .ring,html[data-view='laptop'] .ring svg{width:260px;height:260px}
+html[data-view='laptop'] .digits{font-size:54px}
+:root{--kr:#1f8a70}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--kr:#5fd0b5}}
+:root[data-theme='dark'],:root[data-theme='night']{--kr:#5fd0b5}
+.kr{color:var(--kr)}
+.chip.KR.sel{background:var(--kr)}
+#topik{--t:#1f8a70;--tape:repeating-linear-gradient(45deg,#1f8a70 0 6px,#bfe6da 6px 12px)}
+nav [data-t='topik']{--t:#1f8a70}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px}
+.opt.ok{background:#2e9e6b;color:#fff;border-color:#2e9e6b}.opt.bad{background:#d64545;color:#fff;border-color:#d64545}
+.k{font-family:'Noto Sans KR',system-ui,sans-serif}
+.tkq .k{font-size:16px;margin:6px 0}
+.tkw{width:100%;min-height:220px;font:17px/1.7 'Noto Sans KR',system-ui,sans-serif;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.tkm{background:color-mix(in srgb,var(--kr) 10%,var(--card));border-left:4px solid var(--kr);padding:10px 14px;border-radius:8px;font-size:15px;line-height:1.8;margin:8px 0}
+#topik details{margin:8px 0}#topik summary{cursor:pointer;font-weight:700}
+.tkok{color:var(--kr);font-weight:700}.tkno{color:#d64545;font-weight:700}
+#tkprint{display:none}
+@media print{html[data-print] main{display:none!important}html[data-print] #tkprint{display:block;color:#000;background:#fff;font-family:'Noto Sans KR',sans-serif}html[data-print] body{background:#fff}}
+html[data-view='ipad'] main{max-width:880px;padding:20px 22px 60px}
+html[data-view='ipad'] body{font-size:16px}
+html[data-view='ipad'] #app{grid-template-columns:minmax(0,1fr)}
+html[data-view='ipad'] #app>aside{grid-column:1;grid-row:auto;position:static}
+html[data-view='ipad'] button,html[data-view='ipad'] select,html[data-view='ipad'] input:not([type=checkbox]){min-height:44px}
+html[data-view='ipad'] .nt-wrap{width:100%}
+html[data-view='phone'] main{max-width:430px;padding:14px 12px 100px}
+html[data-view='phone'] body{font-size:14px}
+html[data-view='phone'] #app{grid-template-columns:minmax(0,1fr)}
+html[data-view='phone'] #app>aside{grid-column:1;grid-row:auto;position:static}
+html[data-view='phone'] h1{font-size:calc(var(--h1s)*.75)}
+html[data-view='phone'] .sec h2{font-size:calc(var(--h2s)*.85)}
+html[data-view='phone'] .hero{grid-template-columns:1fr;justify-items:center;padding:16px}
+html[data-view='phone'] .months,html[data-view='phone'] .grid,html[data-view='phone'] .pins,html[data-view='phone'] .stats{grid-template-columns:1fr}
+html[data-view='phone'] .flip{height:260px}
+html[data-view='phone'] .nt-wrap{width:100%}
+html[data-view='phone'] nav{position:fixed;left:max(0px,calc(50% - 215px));bottom:0;width:min(100%,430px);z-index:80;margin:0;border-radius:18px 18px 0 0;flex-wrap:nowrap;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.18);-webkit-overflow-scrolling:touch}
+html[data-view='phone'] nav button{flex:none;min-height:44px;white-space:nowrap}
+html[data-view='phone'] #stylep{position:fixed;left:max(8px,calc(50% - 200px));right:auto;top:auto;bottom:84px;width:min(94vw,400px)}
+@media (min-width:700px){html[data-view='phone'] main{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 0 0 10px color-mix(in srgb,var(--tx) 85%,transparent),0 30px 80px rgba(0,0,0,.35);border-radius:34px;margin-top:24px;margin-bottom:24px}}
+@media (min-width:1000px){html[data-view='ipad'] main{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 0 0 12px color-mix(in srgb,var(--tx) 85%,transparent),0 30px 80px rgba(0,0,0,.35);border-radius:28px;margin-top:24px;margin-bottom:24px}}
+html[data-print] #tkprint{display:block;position:fixed;inset:0;overflow:auto;background:#fff;color:#000;z-index:999;padding:12px 16px 40px;font-family:'Noto Sans KR',sans-serif}
+#tkprint .tkbar{position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:1px solid #ccc;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;z-index:2}
+#tkprint button{color:#000;background:#f3f3f3}
+@media print{html[data-print] #tkprint{position:static;overflow:visible;padding:0}#tkprint .tkbar{display:none}}
+#vocab{--t:#c0553f;--tape:radial-gradient(circle,#fff 2.2px,transparent 2.6px) 0 0/12px 12px,#e88f6a}
+#alpha{--t:#6f63d6;--tape:repeating-linear-gradient(-45deg,#6f63d6 0 6px,#d6d2fa 6px 12px)}
+nav [data-t='vocab']{--t:#c0553f}nav [data-t='alpha']{--t:#6f63d6}
+.vt{width:100%;border-collapse:collapse}.vt td{padding:6px 8px;font-size:15px;border-bottom:1px solid var(--bd)}
+.vt .vw{font-size:20px;font-weight:700}.vt .vr{color:var(--mu)}
+.vh{color:transparent!important;background:var(--bd);border-radius:6px;cursor:pointer;user-select:none}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.at{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 2px;min-height:76px}
+.at b{font-size:26px;line-height:1.1;font-weight:500}.at small{font-size:11px;color:var(--mu)}
+.at i{position:absolute;top:2px;right:5px;font-size:10px;font-style:normal;color:var(--mu)}
+.at.on{outline:3px solid var(--ac)}.at.dn{background:color-mix(in srgb,var(--kr) 22%,var(--card))}
+.apad{position:relative;width:min(100%,360px);aspect-ratio:1;margin:10px auto 0;background:var(--card);border:2px solid var(--bd);border-radius:14px;overflow:hidden}
+.apad canvas{position:absolute;inset:0;width:100%;height:100%}
+#ai{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+</style></head><body><main>
+<h1>3-Month Language Planner <span style='font-size:.7em'>🇯🇵 🇫🇷 🇮🇹 🇩🇪</span></h1>
+<p class="sub">Japanese · French/Italian · German — 12 weeks, about 2.5 h/day</p>
+<div class="note"><b>Starting from zero:</b> in 3 months, realistic targets are Japanese ≈ JLPT N5, French/Italian ≈ A2, German ≈ A1. Intermediate in all three isn’t achievable that fast, but this plan builds the base to get there. Everything on this page is editable.</div>
+<nav class="noprint">
+<button data-t='today' class='on'>⏱ Today</button><button data-t='mcal'>📅 Calendar</button><button data-t='fc'>🃏 Flashcards</button><button data-t='pin'>📌 Inspiration</button><button data-t='notes'>✏️ Notes</button><button data-t='topik'>🇰🇷 TOPIK II</button><button data-t='vocab'>📚 Vocab</button><button data-t='alpha'>🔤 Alphabets</button><button data-t='plan'>Weekly routine</button><button data-t='cal'>Weekly goals</button><button data-t="res">Resources</button><button data-t="ws">Worksheets</button><button data-t="mock">Mock tests</button><button data-t="log">Tracker</button>
+<span style="flex:1"></span><button id="edit">✎ Edit mode: off</button><button id="reset">Reset</button>
+</nav>
+<div id="app">
+
+<section class='sec on' id='today' contenteditable='false'>
+<h2>Study timer</h2>
+<p class='sub' id='streak'></p>
+<div class='card hero'>
+<div class='ring'><svg width='220' height='220' viewBox='0 0 220 220'><circle cx='110' cy='110' r='96' fill='none' stroke='var(--bd)' stroke-width='12'/><circle id='arc' cx='110' cy='110' r='96' fill='none' stroke='var(--jp)' stroke-width='12' stroke-linecap='round' stroke-dasharray='603.2' stroke-dashoffset='0'/></svg><div class='t'><div class='digits' id='digits'>25:00</div><div class='small' id='tlabel'>Japanese</div></div></div>
+<div><div class='chips' id='chips'></div><div class='chips' id='pre'></div>
+<div class='chips'><button id='go' class='on'>▶ Start</button><button id='rst'>↺ Reset</button><label class='small'>Custom <input id='cust' type='number' min='1' max='180' value='25' style='width:64px'> min</label></div>
+<p class='small' id='tip'>Pick a language and a length, then press Start (or Space). Time is logged automatically.</p></div>
+</div>
+<h2>Today’s goals</h2><div class='stats' id='stats'></div>
+<h2>Last 7 days</h2><div id='week'></div>
+</section>
+
+<section class='sec' id='mcal' contenteditable='false'>
+<h2>Your 12-week journey</h2>
+<p class='sub'>Darker squares = more study time. Dots mark languages you studied for 1+ minute. Click a day to review it or log time manually.</p>
+<p class='small'><span class='jp'>●</span> Japanese &nbsp; <span class='fr'>●</span> French &nbsp; <span class='de'>●</span> German</p>
+<div class='card' id='heat'></div>
+<div class='card' id='detail' style='margin-top:14px'></div>
+</section>
+
+<section class="sec" id="plan">
+<h2>Weekly routine</h2>
+<p class="sub">Daily 15–20 min of Anki flashcards for all three languages is built in. Edit any cell.</p>
+<div class="wrap"><table>
+<tr><th>Day</th><th class="jp">Japanese</th><th class="fr">French / Italian</th><th class="de">German</th></tr>
+<tr><td>Mon</td><td>60 min textbook lesson + workbook</td><td>45 min grammar</td><td>25 min Nicos Weg episode</td></tr>
+<tr><td>Tue</td><td>45 min kanji/Anki + 30 min listening</td><td>45 min listening (podcast)</td><td>25 min vocab + Anki</td></tr>
+<tr><td>Wed</td><td>60 min grammar + exercises</td><td>45 min grammar exercises</td><td>25 min lesson</td></tr>
+<tr><td>Thu</td><td>45 min kanji + 30 min easy reading</td><td>45 min reading (news)</td><td>25 min Slow German listening</td></tr>
+<tr><td>Fri</td><td>60 min writing/sentence mining</td><td>45 min speaking / shadowing</td><td>25 min speaking / shadowing</td></tr>
+<tr><td>Sat</td><td>90 min immersion (show/podcast) + review</td><td>60 min show with subtitles</td><td>30 min Easy German video</td></tr>
+<tr><td>Sun</td><td colspan="3">Weekly review (60 min flashcards, redo mistakes) · 1 tutor/exchange session (italki, HelloTalk) · plan next week · rest</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="cal">
+<h2>12-week calendar</h2>
+<p>Start date: <input type="date" id="start" value="2026-11-30"> <span class="small">(changing it updates the date column)</span></p>
+<div class="wrap"><table id="weeks"><tr><th>Wk</th><th>Dates</th><th class="jp">Japanese</th><th class="fr">French</th><th class="de">German</th><th>Notes</th></tr></table></div>
+<p class="small">Want Italian instead of French? Just overwrite the French column with Italian topics (same grammar order works).</p>
+</section>
+
+<section class="sec" id="res">
+<h2>Resources</h2>
+<p class="sub">Free unless marked (paid). Turn Edit mode off to click the links.</p>
+<div class="grid" id="resgrid"></div>
+</section>
+
+<section class="sec" id="ws">
+<h2>Free worksheets &amp; printable practice</h2>
+<div class="grid">
+<div class="card"><h3>🇯🇵 Japanese</h3><ul>
+<li><a href="https://www.tofugu.com/japanese/learn-hiragana/" target="_blank" rel="noopener">Tofugu hiragana</a> / <a href="https://www.tofugu.com/japanese/learn-katakana/" target="_blank" rel="noopener">katakana</a> — charts</li>
+<li><a href="https://www.irodori.jpf.go.jp/" target="_blank" rel="noopener">Irodori (Japan Foundation)</a> — free course PDFs</li>
+<li><a href="https://jlptsensei.com" target="_blank" rel="noopener">JLPT Sensei</a> — grammar &amp; kanji drills</li>
+<li><a href="https://japanesetest4you.com" target="_blank" rel="noopener">JapaneseTest4You</a> — practice sets</li>
+<li><a href="https://www.renshuu.org" target="_blank" rel="noopener">Renshuu</a> — kana/kanji practice</li></ul></div>
+<div class="card"><h3>🇫🇷 French</h3><ul>
+<li><a href="https://francais.lingolia.com" target="_blank" rel="noopener">Lingolia French</a> — exercises + PDFs</li>
+<li><a href="https://www.francaisfacile.com" target="_blank" rel="noopener">Français Facile</a> — A1–B2 exercises</li>
+<li><a href="https://www.bonjourdefrance.com" target="_blank" rel="noopener">Bonjour de France</a> — grammar drills</li>
+<li><a href="https://www.lawlessfrench.com" target="_blank" rel="noopener">Lawless French</a> — lessons + quizzes</li></ul></div>
+<div class="card"><h3>🇮🇹 Italian</h3><ul>
+<li><a href="https://www.lingua.com" target="_blank" rel="noopener">Lingua.com</a> — free Italian exercises</li>
+<li><a href="https://www.thoughtco.com/italian-4133082" target="_blank" rel="noopener">ThoughtCo Italian</a> — grammar &amp; vocab</li>
+<li><a href="https://www.google.com/search?q=italian+A1+worksheets+pdf" target="_blank" rel="noopener">Italian A1 worksheets (search)</a></li></ul></div>
+<div class="card"><h3>🇩🇪 German</h3><ul>
+<li><a href="https://learngerman.dw.com" target="_blank" rel="noopener">DW Nicos Weg</a> — exercises + PDFs</li>
+<li><a href="https://www.goethe.de/en/spr/ueb.html" target="_blank" rel="noopener">Goethe-Institut exercises</a></li>
+<li><a href="https://deutsch.lingolia.com" target="_blank" rel="noopener">Lingolia German</a> — PDFs</li>
+<li><a href="https://www.nthuleen.com/teach/grammar.html" target="_blank" rel="noopener">Nthuleen</a> — grammar drills</li></ul></div>
+</div>
+</section>
+
+<section class="sec" id="mock">
+<h2>Free mock papers &amp; self-tests</h2>
+<p class="sub">Take one at the end of weeks 4, 8 and 12. Log your scores in the Tracker or in the notes below.</p>
+<div class="grid">
+<div class="card"><h3>🇯🇵 JLPT N5</h3><ul>
+<li><a href="https://www.jlpt.jp/e/samples/forlearners.html" target="_blank" rel="noopener">Official JLPT sample questions</a></li>
+<li><a href="https://jlptsensei.com" target="_blank" rel="noopener">JLPT Sensei N5 practice</a></li>
+<li><a href="https://japanesetest4you.com" target="_blank" rel="noopener">JapaneseTest4You N5 tests</a></li></ul></div>
+<div class="card"><h3>🇫🇷 DELF A1 / A2</h3><ul>
+<li><a href="https://www.france-education-international.fr" target="_blank" rel="noopener">France Éducation international</a> — official sample papers</li>
+<li><a href="https://apprendre.tv5monde.com" target="_blank" rel="noopener">TV5Monde</a> — DELF prep activities</li>
+<li><a href="https://french.kwiziq.com" target="_blank" rel="noopener">Kwiziq</a> — free level quizzes</li></ul></div>
+<div class="card"><h3>🇮🇹 CILS / CELI / PLIDA A1–A2</h3><ul>
+<li><a href="https://cils.unistrasi.it" target="_blank" rel="noopener">CILS</a> — past exam samples</li>
+<li><a href="https://cvcl.unistrapg.it" target="_blank" rel="noopener">CELI (Perugia)</a> — sample tests</li>
+<li><a href="https://plida.it" target="_blank" rel="noopener">PLIDA</a> — sample exams</li></ul></div>
+<div class="card"><h3>🇩🇪 Start Deutsch 1 (A1)</h3><ul>
+<li><a href="https://www.google.com/search?q=Goethe+Start+Deutsch+1+Modelltest" target="_blank" rel="noopener">Goethe Start Deutsch 1 model test (search)</a></li>
+<li><a href="https://www.telc.net" target="_blank" rel="noopener">telc Deutsch A1</a> — sample papers</li>
+<li><a href="https://www.osd.at" target="_blank" rel="noopener">ÖSD A1</a> — sample papers</li></ul></div>
+</div>
+<div class="wrap"><table style="margin-top:14px"><tr><th>Date</th><th>Test</th><th>Score</th><th>Weak areas</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div>
+</section>
+
+<section class="sec" id="log">
+<h2>Tracker</h2>
+<div class="wrap"><table>
+<tr><th>Milestone</th><th>Target</th><th>Done?</th><th>Date / notes</th></tr>
+<tr><td class="jp">Japanese kana</td><td>Week 1</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td class="jp">Genki I finished</td><td>Week 12</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td class="jp">JLPT N5 official sample test</td><td>Week 12</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td class="fr">First 10-min conversation in French/Italian</td><td>Week 6</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td class="fr">Past + future tenses comfortable</td><td>Week 8</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td class="fr">Mock exam (DELF A2 / CILS A2)</td><td>Week 12</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td class="de">Introduce myself in German</td><td>Week 2</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td class="de">Start Deutsch 1 mock test</td><td>Week 12</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+<tr><td>Anki streak 30 days</td><td>Week 5</td><td><input type="checkbox"></td><td>&nbsp;</td></tr>
+</table></div>
+</section>
+
+<aside class="card" id="apps">
+<h3>📱 Free practice apps</h3>
+<p class="small">Tick off your daily 15–20 min app practice.</p>
+<ul>
+<li><input type="checkbox"><a href="https://www.duolingo.com" target="_blank" rel="noopener">Duolingo</a> — all 4 languages</li>
+<li><input type="checkbox"><a href="https://www.lingodeer.com" target="_blank" rel="noopener">LingoDeer</a> — great for Japanese (free tier)</li>
+<li><input type="checkbox"><a href="https://www.busuu.com" target="_blank" rel="noopener">Busuu</a> — with community feedback (free tier)</li>
+<li><input type="checkbox"><a href="https://www.drops.app" target="_blank" rel="noopener">Drops</a> — 5 min vocab/day (free)</li>
+<li><input type="checkbox"><a href="https://www.memrise.com" target="_blank" rel="noopener">Memrise</a> — vocab with native clips</li>
+<li><input type="checkbox"><a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> — flashcards (free except iOS)</li>
+<li><input type="checkbox"><a href="https://learngerman.dw.com" target="_blank" rel="noopener">DW Learn German</a> — Nicos Weg app</li>
+<li><input type="checkbox"><a href="https://www.hellotalk.com" target="_blank" rel="noopener">HelloTalk</a> — chat with natives</li>
+<li><input type="checkbox"><a href="https://www.tandem.net" target="_blank" rel="noopener">Tandem</a> — language exchange</li>
+<li><input type="checkbox"><a href="https://speechling.com" target="_blank" rel="noopener">Speechling</a> — free pronunciation coach</li>
+<li><input type="checkbox"><a href="https://www.renshuu.org" target="_blank" rel="noopener">Renshuu</a> — kana, kanji, grammar</li>
+<li><input type="checkbox"><a href="https://forvo.com" target="_blank" rel="noopener">Forvo</a> — native pronunciations</li>
+<li><input type="checkbox"><a href="https://www.languagereactor.com" target="_blank" rel="noopener">Language Reactor</a> — dual subtitles (browser)</li>
+</ul>
+</aside>
+</div>
+
+<script>
+const JP=["Hiragana + katakana, greetings (Genki 1)","Genki L1–2, WaniKani levels 1–2","Genki L3","Genki L4","Genki L5, first NHK Easy headline","Genki L6","Genki L7","Genki L8","Genki L9","Genki L10","Genki L11","Genki L12 + JLPT N5 mock test"];
+const FR=["Pronunciation, être/avoir, present tense","Articles, numbers, daily vocab","-er/-ir/-re verbs, questions","Passé composé","Imparfait","Futur proche + simple, pronouns","Comparatives, COD/COI","Conditionnel","Subjonctif intro","Reading RFI/1jour1actu","Speaking sessions with a tutor","Mock exam (DELF A2) + review"];
+const DE=["Alphabet, greetings, sounds","Articles der/die/das, numbers","Present tense, haben/sein","Negation, accusative","Daily routine, telling time","Modal verbs","Separable verbs","Dative intro","Perfekt","Food/shopping dialogues","Slow German listening","Start Deutsch 1 mock + review"];
+const RES={
+"🇯🇵 Japanese":{"Courses & grammar":["Genki I/II textbook (paid)|https://genki3.japantimes.co.jp|Main spine of the plan","Tae Kim’s Guide|https://guidetojapanese.org|Free grammar guide","Bunpro (paid)|https://bunpro.jp|Grammar SRS","Cure Dolly (YouTube)|https://www.youtube.com/@CureDolly|Logical grammar explanations","Tobira / Quartet (paid)|https://www.kuroshio-publishers.com|Next step after Genki"],"Kanji & vocab":["WaniKani (paid)|https://www.wanikani.com|Kanji + vocab","Anki|https://apps.ankiweb.net|Flashcards (free on desktop)","Jisho.org|https://jisho.org|Dictionary","Kanji Study / Renshuu|https://www.renshuu.org|Free practice + worksheets"],"Listening / reading":["NHK News Web Easy|https://www3.nhk.or.jp/news/easy/|Easy news","Satori Reader (paid)|https://www.satorireader.com|Graded reading","Comprehensible Japanese (YouTube)|https://www.youtube.com/@ComprehensibleJapanese|Beginner-friendly","Nihongo con Teppei (podcast)|https://nihongoconteppei.com|Beginner podcast","JapanesePod101 (paid)|https://www.japanesepod101.com|Audio lessons"],"Shows & light reading":["Midnight Diner (Netflix)|https://www.netflix.com|Slow, everyday speech","Old Enough! (Netflix)|https://www.netflix.com|Simple narration","Yotsuba&! manga|https://www.google.com/search?q=Yotsuba%26!+manga|Easy reading"]},
+"🇫🇷 French":{"Courses & grammar":["Language Transfer (free audio)|https://www.languagetransfer.org|Great start","Kwiziq French|https://french.kwiziq.com|Grammar diagnostics","Lingolia French|https://francais.lingolia.com|Exercises + PDFs","Grammaire progressive du français (book)|https://www.google.com/search?q=Grammaire+progressive+du+fran%C3%A7ais+CLE|Textbook","Français Authentique|https://www.francaisauthentique.com|Podcast + lessons"],"Listening / reading":["InnerFrench (podcast/YouTube)|https://www.innerfrench.com|Intermediate","Coffee Break French|https://coffeebreaklanguages.com|Beginner podcast","Easy French (YouTube)|https://www.youtube.com/@EasyFrench|Street interviews","RFI Savoirs|https://savoirs.rfi.fr|Slow news","TV5Monde Apprendre|https://apprendre.tv5monde.com|Exercises + video","1jour1actu|https://1jour1actu.com|Simple news"],"Shows":["Call My Agent! (Dix pour cent)|https://www.netflix.com|Everyday dialogue","Lupin|https://www.netflix.com|Fun + clear","Le Petit Nicolas|https://www.google.com/search?q=Le+Petit+Nicolas+film|Simple family comedy"],"Tools":["WordReference|https://www.wordreference.com|Dictionary","Reverso Context|https://context.reverso.net|Example sentences"]},
+"🇮🇹 Italian (alternative)":{"Courses":["Learn Italian with Lucrezia (YouTube)|https://www.youtube.com/@LearnItalianWithLucrezia|Beginner–intermediate","Italiano Automatico|https://www.youtube.com/@ItalianoAutomatico|Grammar","Kwiziq Italian|https://italian.kwiziq.com|Grammar diagnostics","Nuovo Espresso (book)|https://www.google.com/search?q=Nuovo+Espresso+Italian+textbook|Textbook"],"Listening":["Coffee Break Italian|https://coffeebreaklanguages.com|Podcast","Podcast Italiano|https://www.podcastitaliano.com|Intermediate","Easy Italian (YouTube)|https://www.youtube.com/@EasyItalian|Street interviews","News in Slow Italian|https://www.newsinslowitalian.com|Slow news (paid)"],"Shows":["Mare Fuori|https://www.raiplay.it|Teen drama","Il Commissario Montalbano|https://www.raiplay.it|Classic","My Brilliant Friend|https://www.hbo.com|Harder"]},
+"🇩🇪 German":{"Courses & grammar":["DW Nicos Weg A1|https://learngerman.dw.com|Free full course (core)","Language Transfer German|https://www.languagetransfer.org|Free audio","Goethe-Institut exercises|https://www.goethe.de/en/spr/ueb.html|Free + A1 exam samples","Lingolia German|https://deutsch.lingolia.com|Exercises + PDFs","Menschen A1 (book, paid)|https://www.google.com/search?q=Menschen+A1+textbook|Textbook"],"Listening":["Easy German (YouTube)|https://www.youtube.com/@EasyGerman|Street interviews","Slow German (podcast)|https://slowgerman.com|Slow speech","Coffee Break German|https://coffeebreaklanguages.com|Beginner podcast","Logo! kids’ news (ZDF)|https://www.zdf.de/kinder/logo|Very simple"],"Shows":["Dark|https://www.netflix.com|Later, harder","Kudamm 56|https://www.zdf.de|Later"],"Tools":["DWDS|https://www.dwds.de|Dictionary","Linguee|https://www.linguee.com|Example sentences"]},
+"🌍 All languages":{"Practice partners":["italki|https://www.italki.com|Paid tutors","HelloTalk|https://www.hellotalk.com|Free exchange","Tandem|https://www.tandem.net|Free exchange","Speechling|https://speechling.com|Free coach feedback"],"Apps & tools":["Anki|https://apps.ankiweb.net|Spaced repetition","Forvo|https://forvo.com|Pronunciation","Language Reactor|https://www.languagereactor.com|Dual subtitles on Netflix/YouTube","LingQ|https://www.lingq.com|Reading/listening library","Duolingo / Busuu|https://www.duolingo.com|Warm-up only"],"Ebooks/PDFs":["Standard Ebooks|https://standardebooks.org|Free books","Project Gutenberg|https://www.gutenberg.org|Free classics (FR/DE/IT)","Aozora Bunko|https://www.aozora.gr.jp|Free Japanese books","Lingolia worksheets|https://francais.lingolia.com|Printable PDFs per language"]}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function fmt(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function dates(i){const s=new Date($("#start").value+"T00:00");const a=new Date(s);a.setDate(s.getDate()+i*7);const b=new Date(a);b.setDate(a.getDate()+6);return fmt(a)+" – "+fmt(b)}
+function build(){
+ const t=$("#weeks");
+ for(let i=0;i<12;i++){const r=t.insertRow();
+  r.innerHTML=`<td>${i+1}</td><td class="d" data-i="${i}">${dates(i)}</td><td><input type="checkbox">${JP[i]}</td><td><input type="checkbox">${FR[i]}</td><td><input type="checkbox">${DE[i]}</td><td>&nbsp;</td>`}
+ let h="";
+ for(const [lang,g] of Object.entries(RES)){h+=`<div class="card"><h3>${lang}</h3>`;
+  for(const [k,items] of Object.entries(g)){h+=`<h4>${k}</h4><ul>`;
+   for(const it of items){const [n,u,d]=it.split("|");h+=`<li><a href="${u}" target="_blank" rel="noopener">${n}</a> — ${d}</li>`}
+   h+="</ul>"}h+="</div>"}
+ $("#resgrid").innerHTML=h}
+const KEY="langplanner-v3";
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+if(saved){const o=JSON.parse(saved);$("#app").innerHTML=o.html;$("#start").value=o.start}else build();
+function save(){try{$$("#app input[type=checkbox]").forEach(c=>c.checked?c.setAttribute("checked",""):c.removeAttribute("checked"));localStorage.setItem(KEY,JSON.stringify({html:$("#app").innerHTML,start:$("#start").value}))}catch(e){}}
+$("#app").addEventListener("input",save);$("#app").addEventListener("change",save);
+$("#start").addEventListener("change",()=>{$$(".d").forEach(c=>c.textContent=dates(+c.dataset.i));save()});
+$$("nav [data-t]").forEach(b=>b.onclick=()=>{$$("nav [data-t]").forEach(x=>x.classList.toggle("on",x===b));$$(".sec").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
+let ed=false;$("#edit").onclick=()=>{ed=!ed;$("#app").contentEditable=ed;$("#app").classList.toggle("edit",ed);$("#edit").textContent="✎ Edit mode: "+(ed?"on":"off")};
+$("#reset").onclick=e=>ask(e.currentTarget,()=>{try{localStorage.removeItem(KEY)}catch(x){}location.reload()});
+</script>
+<script>
+(()=>{
+const L={JP:{n:'Japanese',c:'var(--jp)'},FR:{n:'French',c:'var(--fr)'},DE:{n:'German',c:'var(--de)'},KR:{n:'Korean',c:'var(--kr)'}},K=Object.keys(L),SK='langtimer-v1',R=2*Math.PI*96;
+let S={log:{},goals:{JP:90,FR:60,DE:30,KR:60}};
+try{const r=localStorage.getItem(SK);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.goals=Object.assign({KR:60},S.goals);
+const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=k=>Object.assign({JP:0,FR:0,DE:0,KR:0},S.log[k]),mins=s=>Math.round(s/60),tot=k=>{const d=day(k);return d.JP+d.FR+d.DE+d.KR};
+const add=(k,c,s)=>{const d=S.log[k]=day(k);d[c]=Math.max(0,d[c]+s);sv()};
+let lang='JP',total=1500,run=false,base=0,t0=0,logged=0,tick=0,ls=0,selDay=key(new Date());
+const cur=()=>run?base+(Date.now()-t0)/1000:base;
+const flush=()=>{const e=Math.floor(cur());if(e>logged){add(key(new Date()),lang,e-logged);logged=e}};
+function render(){
+ const e=cur(),up=!total,s=up?Math.floor(e):Math.max(0,Math.ceil(total-e));
+ const t=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ $('#digits').textContent=t;
+ $('#arc').style.strokeDashoffset=R*(1-Math.min(1,up?(e%3600)/3600:e/total));
+ $('#arc').style.stroke=L[lang].c;
+ $('#tlabel').textContent=L[lang].n+(run?' · focusing':'');
+ $('#go').textContent=run?'❚❚ Pause':(base>0?'▶ Resume':'▶ Start');
+ document.title=run?t+' · '+L[lang].n:'3-Month Language Planner';
+ if(run&&!up&&e>=total)finish();
+}
+function stop(){base=cur();run=false;clearInterval(tick);flush()}
+function finish(){stop();base=total;beep();$('#tip').textContent='🎉 Session complete! Stretch and take a 5-minute break.';render();stats()}
+function go(){if(run){stop();render();stats();return}run=true;t0=Date.now();$('#tip').textContent='Stay with it — one thing at a time.';tick=setInterval(()=>{render();flush();if(logged!==ls&&logged%10===0){ls=logged;stats()}},250)}
+function reset(){stop();base=0;logged=0;ls=0;render();stats()}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
+const sel=()=>{$$('#chips .chip').forEach(b=>b.classList.toggle('sel',b.dataset.l===lang));$$('#pre button').forEach(b=>b.classList.toggle('on',+b.dataset.m*60===total))};
+function streak(){let n=0;const d=new Date();if(!tot(key(d)))d.setDate(d.getDate()-1);while(tot(key(d))>=60){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){
+ const d=day(key(new Date()));
+ $('#stats').innerHTML=K.map(c=>{const m=mins(d[c]),g=S.goals[c];return `<div class='card'><b style='color:${L[c].c}'>${L[c].n}</b><div class='digits' style='font-size:28px'>${m} <span class='small'>/ <input data-c='${c}' type='number' min='5' value='${g}' style='width:56px'> min</span></div><div class='bar'><i style='width:${Math.min(100,m/g*100)}%;background:${L[c].c}'></i></div></div>`}).join('');
+ let all=0;Object.values(S.log).forEach(v=>all+=(v.JP||0)+(v.FR||0)+(v.DE||0)+(v.KR||0));
+ $('#streak').textContent='🔥 '+streak()+'-day streak · '+(all/3600).toFixed(1)+' h studied so far';
+ week();cal();
+}
+function week(){
+ const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(d)}
+ const mx=Math.max(60,...ds.map(d=>mins(tot(key(d)))));
+ $('#week').innerHTML=`<div class='card' style='display:flex;gap:10px'>`+ds.map(d=>{const dd=day(key(d));return `<div style='flex:1;text-align:center'><div style='height:110px;display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden;background:var(--bg)'>${K.map(c=>`<div title='${L[c].n}: ${mins(dd[c])} min' style='height:${mins(dd[c])/mx*110}px;background:${L[c].c}'></div>`).join('')}</div><div class='small'>${d.toLocaleDateString('en-GB',{weekday:'short'})}<br>${mins(tot(key(d)))}m</div></div>`}).join('')+`</div>`;
+}
+function cal(){
+ const s0=new Date($('#start').value+'T00:00');s0.setDate(s0.getDate()-(s0.getDay()+6)%7);
+ const today=key(new Date());
+ let h=`<div class='heat'><div></div>`+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class='small' style='text-align:center'>${x}</div>`).join('');
+ for(let w=0;w<12;w++){h+=`<div class='small' style='align-self:center'>W${w+1}</div>`;
+  for(let i=0;i<7;i++){const d=new Date(s0);d.setDate(s0.getDate()+w*7+i);const k=key(d),dd=day(k),p=Math.min(70,mins(tot(k))/150*70);
+   h+=`<div class='cell${k===today?' today':''}${k===selDay?' sel':''}' data-k='${k}' style='background:color-mix(in srgb,var(--ac) ${p}%,var(--card))'><span>${d.getDate()}</span><span class='dots'>${K.map(c=>dd[c]>=60?`<i style='background:${L[c].c}'></i>`:'').join('')}</span></div>`}}
+ $('#heat').innerHTML=monthPages();
+ detail();
+}
+function monthPages(){
+ const st=new Date($('#start').value+'T00:00'),en=new Date(st);en.setDate(st.getDate()+83);
+ const MC=['#1d2b53','#6b2737','#6b6670','#3b5bdb','#a3a72a','#5b1f2e','#3b3bd9','#7aa6c2','#d6452f','#5c2230','#c0553f','#1a1a1a'],
+ MF=['Shrikhand','Yellowtail','Shrikhand','Yellowtail','Shrikhand','Abril Fatface','Shrikhand','Yellowtail','Abril Fatface','Yellowtail','Abril Fatface','UnifrakturCook'],
+ MS=[40,56,40,54,40,44,40,56,40,56,36,44],
+ MN=['January','February','March','April','May','June','July','August','September','October','November','December'],
+ today=key(new Date()),n=(en.getFullYear()-st.getFullYear())*12+en.getMonth()-st.getMonth()+1;
+ let out='';
+ for(let i=0;i<n;i++){
+  const f=new Date(st.getFullYear(),st.getMonth()+i,1),m=f.getMonth(),dim=new Date(f.getFullYear(),m+1,0).getDate();
+  let g=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class='hd'>${x}</div>`).join('')+'<div></div>'.repeat(f.getDay());
+  for(let d=1;d<=dim;d++){
+   const dt=new Date(f.getFullYear(),m,d),k=key(dt),dd=day(k),p=Math.min(70,mins(tot(k))/150*70),inn=dt>=st&&dt<=en;
+   g+=`<div class='cell${k===today?' today':''}${k===selDay?' sel':''}' data-k='${k}' style='opacity:${inn?1:.4};background:color-mix(in srgb,var(--mc) ${p}%,var(--card))'><span>${d}</span><span class='dots'>${K.map(c=>dd[c]>=60?`<i style='background:${L[c].c}'></i>`:'').join('')}</span></div>`}
+  out+=`<div class='mp' style='--m:${MC[m]}'><h3 style='font-family:${MF[m]},cursive;font-size:${MS[m]}px'>${MN[m]} <small style='font-size:14px;font-family:Nunito'>${f.getFullYear()}</small></h3><div class='mgrid'>${g}</div></div>`}
+ return `<div class='months'>${out}</div>`;
+}
+function detail(){
+ const d=new Date(selDay+'T00:00'),dd=day(selDay),row=$$('#plan table tr')[(d.getDay()+6)%7+1];
+ const pl=row?[...row.cells].slice(1).map(c=>c.textContent.trim()):[];
+ $('#detail').innerHTML=`<h3 style='margin:0 0 8px;font-family:Fraunces,Georgia,serif'>${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</h3>`+K.map((c,i)=>`<div style='display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap'><b style='color:${L[c].c};width:78px'>${L[c].n}</b><span class='small' style='flex:1;min-width:140px'>${pl.length===1?(i?'':pl[0]):(pl[i]||'')}</span><span>${mins(dd[c])} min</span><button data-add='${c}' data-d='-900'>−15</button><button data-add='${c}' data-d='900'>+15</button></div>`).join('');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,.cell');if(!b)return;
+ if(b.dataset.l){reset();lang=b.dataset.l;sel();render()}
+ else if(b.dataset.m!==undefined){reset();total=+b.dataset.m*60;$('#cust').value=b.dataset.m||'';sel();render()}
+ else if(b.id==='go')go();else if(b.id==='rst')reset();
+ else if(b.dataset.k){selDay=b.dataset.k;cal()}
+ else if(b.dataset.add){add(selDay,b.dataset.add,+b.dataset.d);stats()}
+});
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){S.goals[c]=Math.max(5,+e.target.value||5);sv();stats()}});
+$('#cust').addEventListener('change',e=>{reset();total=Math.max(1,+e.target.value||25)*60;sel();render()});
+$('#start').addEventListener('change',cal);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&$('#today').classList.contains('on')){e.preventDefault();go()}});
+$('#chips').innerHTML=K.map(c=>`<button class='chip ${c}' data-l='${c}'>${L[c].n}</button>`).join('');
+$('#pre').innerHTML=[15,25,45,60,0].map(m=>`<button data-m='${m}'>${m?m+' min':'∞ stopwatch'}</button>`).join('');
+sel();render();stats();
+})();
+</script>
+<script>
+(()=>{
+const LG={JP:{n:'Japanese',c:'var(--jp)',v:'ja-JP',f:'🇯🇵'},FR:{n:'French',c:'var(--fr)',v:'fr-FR',f:'🇫🇷'},IT:{n:'Italian',c:'var(--ac)',v:'it-IT',f:'🇮🇹'},DE:{n:'German',c:'var(--de)',v:'de-DE',f:'🇩🇪'},KR:{n:'Korean',c:'var(--kr)',v:'ko-KR',f:'🇰🇷'}};
+const D={
+JP:'👋|こんにちは|konnichiwa|Hello;🙏|ありがとう|arigatou|Thank you;💧|みず|mizu|Water;🍚|ごはん|gohan|Rice / meal;🐱|ねこ|neko|Cat;🐶|いぬ|inu|Dog;📖|ほん|hon|Book;🏫|がっこう|gakkou|School;🚗|くるま|kuruma|Car;🍎|りんご|ringo|Apple;🌙|つき|tsuki|Moon;🚆|でんしゃ|densha|Train;🌸|さくら|sakura|Cherry blossom;🍵|おちゃ|ocha|Tea',
+FR:'👋|bonjour|bon-zhoor|Hello;🙏|merci|mer-see|Thank you;💧|l’eau|loh|Water;🥖|le pain|luh pan|Bread;🐱|le chat|luh shah|Cat;🐶|le chien|luh shyan|Dog;📖|le livre|luh leevr|Book;🏫|l’école|lay-kol|School;🚗|la voiture|la vwah-tur|Car;🍎|la pomme|la pom|Apple;🌙|la lune|la loon|Moon;🚆|le train|luh tran|Train;🌸|la fleur|la fler|Flower;🍵|le thé|luh tay|Tea',
+IT:'👋|ciao|chow|Hello;🙏|grazie|GRAHT-see-eh|Thank you;💧|l’acqua|LAHK-kwah|Water;🍞|il pane|eel PAH-neh|Bread;🐱|il gatto|eel GAHT-toh|Cat;🐶|il cane|eel KAH-neh|Dog;📖|il libro|eel LEE-broh|Book;🏫|la scuola|lah SKWOH-lah|School;🚗|la macchina|lah MAHK-kee-nah|Car;🍎|la mela|lah MEH-lah|Apple;🌙|la luna|lah LOO-nah|Moon;🚆|il treno|eel TREH-noh|Train;🌸|il fiore|eel FYOH-reh|Flower;🍵|il tè|eel teh|Tea',
+DE:'👋|Hallo|HAH-loh|Hello;🙏|Danke|DAHN-kuh|Thank you;💧|das Wasser|dahs VAH-ser|Water;🍞|das Brot|dahs broht|Bread;🐱|die Katze|dee KAHT-suh|Cat;🐶|der Hund|dair hoont|Dog;📖|das Buch|dahs bookh|Book;🏫|die Schule|dee SHOO-luh|School;🚗|das Auto|dahs OW-toh|Car;🍎|der Apfel|dair AHP-fel|Apple;🌙|der Mond|dair mohnt|Moon;🚆|der Zug|dair tsook|Train;🌸|die Blume|dee BLOO-muh|Flower;🍵|der Tee|dair tay|Tea',
+KR:'👋|안녕하세요|annyeonghaseyo|Hello;🙏|감사합니다|gamsahamnida|Thank you;💧|물|mul|Water;🍚|밥|bap|Rice / meal;🐱|고양이|goyangi|Cat;🐶|강아지|gangaji|Dog;📖|책|chaek|Book;🏫|학교|hakgyo|School;🚗|자동차|jadongcha|Car;🍎|사과|sagwa|Apple;🌙|달|dal|Moon;🚇|지하철|jihacheol|Subway;🌸|꽃|kkot|Flower;🍵|차|cha|Tea'};
+const PINS=[['JP','Japanese study notes','e1_AfqPShwjXQ2vPhRpixt3Ol-cSM2ijagBQKnT-cxH-w9LuLzWtaLZ'],['JP','Learn Japanese with me: lesson series','e1_AfqPShw4grVR5J7gCG0-yuKxkxBfYfhVsdD05d6JoeBZqDPt38YzGg'],['JP','Japanese lesson 2 basics','e1_AfqPShyiyH9SFqmDxaob6Je2wj5fRoFAKbvLSHTpaAvLZmiEL6Kwog'],['FR','French irregular verbs chart','e1_AfqPShwK0hTcNZT_y8YxIYFXY3_BZdpUcL_b5ahdC7aZbsLO3rdxBA'],['FR','French question words','e1_AfqPShw_ElLTx8oWbpgTUjFu5bHDCquMwntyxgfL5f0E32KHqVth'],['FR','Printable French number & alphabet flashcards','e1_AfqPShy8SoZkRn3uBs4FFw2pfFb-bAwnmbaAQJbYAjfRpEbnk8m4OQ'],['FR','French basics for beginners & travelers','e1_AfqPShzDVhEbimnWBlDw8ckafKAgMqLYebihK4DHRnjk9ZYGMspqBw'],['DE','German grammar study notes','e1_AfqPShxW_18zxb6e3oIzkzGb3dOX2zZzQ9nwa1KtLYA8zk4Ssy-uSA'],['DE','German revision notes','e1_AfqPShzyOxRTSv7vjHs4VeCz1Jv8lpTV5_L4o9ZFVoFg6PAwgdpc'],['DE','Aesthetic German study notes','e1_AfqPShz_PNjvcAqR9gKCKHEHbJJcNgqSMXa4KXfG5JtQoHa4ebUo'],['DE','Aesthetic lernen','e1_AfqPShxRYMjEsHXG1DAqZNEGTt2RV6xUf5KYDTFwPUZ76DL4H00'],['ALL','Printable language learning tracker','e1_AfqPShwQ_0yi9gjS0244cirlFp-mecbRlQ2mTPSuYXXUTMd_AP-M'],['ALL','How to take notes in language class','e1_AfqPShyQHY6S-uEqAyHgzDwRM0-Y4olHbyFl34ORiFNuDXm1aSB6xw'],['ALL','Aesthetic study motivation & desk setups','e1_AfqPShyy9Rgzsu4guMWa81bbFn3izbRCnxQEmgFCVQssUs5NvtYS'],['ALL','Language fluency planner','e1_AfqPShzEiVFFVMcw1JZHivq3WLRZQjaPCG8I433JBEs8Fu7DSyhIfw']];
+const H=`<section class='sec' id='fc' contenteditable='false'><h2>Vocabulary flashcards</h2><p class='sub'>Tap the card to flip it, listen, then rate yourself. Cards you miss come back more often.</p><div class='chips' id='fcchips'></div><div class='fcwrap'><div class='flip' id='fcard'></div><div class='bar' style='width:min(100%,380px)'><i id='fcbar' style='width:0;background:var(--ac)'></i></div><div class='small' id='fcprog'></div><div class='rate'><button data-r='0'>😵 Again</button><button data-r='1'>🙂 Good</button><button data-r='2'>😎 Easy</button></div><div class='rate'><button id='fcsay'>🔊 Hear it</button><a class='small' id='fcpin' target='_blank' rel='noopener'>📌 Find pictures on Pinterest</a><button id='fcdel' hidden>🗑 Delete card</button><button id='fcreset'>↺ Reset progress</button></div></div><h2>Add your own card</h2><div class='card'><p class='small'>Save a picture from Pinterest to your device, then upload it here. It is stored only in this browser.</p><div class='chips'><input id='ce' placeholder='Emoji (optional)' maxlength='4' style='width:120px'><input id='cw' placeholder='Word'><input id='cr' placeholder='Reading / sound'><input id='cm' placeholder='Meaning'></div><div class='chips'><input id='cfile' type='file' accept='image/*'><button id='fcadd' class='on'>＋ Add to current deck</button><span class='small' id='cmsg'></span></div></div></section><section class='sec' id='pin' contenteditable='false'><h2>Pinterest inspiration</h2><p class='sub'>Study-notes and planner pins found for your languages. Each card opens the pin on Pinterest.</p><div id='pinbox'></div></section>`;
+if(!$('#fc'))$('#plan').insertAdjacentHTML('beforebegin',H);
+const pc={JP:'var(--jp)',FR:'var(--fr)',DE:'var(--de)',ALL:'var(--ac)'},pe={JP:'🗾',FR:'🥐',DE:'🥨',ALL:'✨'},pt={JP:'Japanese',FR:'French',DE:'German',ALL:'Study aesthetic & planners'},pq={JP:'japanese study notes aesthetic',FR:'french learning aesthetic notes',DE:'german study notes aesthetic',ALL:'language learning planner aesthetic'};
+$('#pinbox').innerHTML=['JP','FR','DE','ALL'].map(k=>`<h3 style='font-family:Fraunces,Georgia,serif;margin:18px 0 8px'>${pe[k]} ${pt[k]}</h3><div class='pins'>`+PINS.filter(p=>p[0]===k).map(p=>`<a class='pin' style='--c:${pc[k]}' href='https://www.pinterest.com/pin/${p[2]}/' target='_blank' rel='noopener'><div class='ph'>${pe[k]}</div><div class='t'>${p[1]}</div></a>`).join('')+`</div><p class='small'><a href='https://www.pinterest.com/search/pins/?q=${encodeURIComponent(pq[k])}' target='_blank' rel='noopener'>More on Pinterest →</a></p>`).join('');
+const KS='langfc-v1';let F={sc:{},custom:[],lang:'JP'},cur=null,pend='';
+try{const r=localStorage.getItem(KS);if(r)F=Object.assign(F,JSON.parse(r))}catch(e){}
+const sv=()=>{try{localStorage.setItem(KS,JSON.stringify(F))}catch(e){}};
+const cards=l=>D[l].split(';').map((s,i)=>{const[e,w,r,m]=s.split('|');return{id:l+i,l,e,w,r,m}}).concat(F.custom.filter(x=>x.l===l));
+function pick(){
+ const cs=cards(F.lang),mn=Math.min(...cs.map(c=>F.sc[c.id]||0));
+ const pool=cs.filter(c=>(F.sc[c.id]||0)===mn&&(!cur||c.id!==cur.id));
+ cur=pool[Math.floor(Math.random()*pool.length)]||cs.find(c=>!cur||c.id!==cur.id)||cs[0];
+ show();
+}
+function show(){
+ const g=LG[F.lang],cs=cards(F.lang),m=cs.filter(c=>(F.sc[c.id]||0)>=3).length,f=cur;
+ $('#fcchips').innerHTML=Object.keys(LG).map(k=>`<button class='chip ${k}${k===F.lang?' sel':''}' data-fl='${k}'>${LG[k].f} ${LG[k].n}</button>`).join('');
+ const c=$('#fcard');c.style.setProperty('--c',g.c);c.className='flip';
+ c.innerHTML=`<div class='in'><div class='face'>${f.img?`<img src='${f.img}' alt=''>`:`<div class='em'>${f.e}</div>`}<div style='font-size:20px'>${f.m}</div><div class='small'>Tap to flip</div></div><div class='face b'><div class='w'>${f.w}</div><div style='color:${g.c};font-size:18px'>${f.r||''}</div><div class='small'>${f.m}</div></div></div>`;
+ $('#fcprog').textContent=m+' of '+cs.length+' cards mastered';
+ $('#fcbar').style.width=(m/cs.length*100)+'%';
+ $('#fcpin').href='https://www.pinterest.com/search/pins/?q='+encodeURIComponent(f.w+' '+g.n+' vocabulary');
+ $('#fcdel').hidden=f.id[0]!=='c';
+}
+function say(){try{const u=new SpeechSynthesisUtterance(cur.w);u.lang=LG[cur.l].v;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function addCard(){
+ const w=$('#cw').value.trim(),m=$('#cm').value.trim();
+ if(!w||!m){$('#cmsg').textContent='Add at least a word and its meaning.';return}
+ F.custom.push({id:'c'+Date.now(),l:F.lang,e:$('#ce').value.trim()||'🆕',w,r:$('#cr').value.trim(),m,img:pend});
+ pend='';['#cw','#cm','#cr','#ce','#cfile'].forEach(s=>$(s).value='');sv();$('#cmsg').textContent='Added to '+LG[F.lang].n+' ✓';cur=null;pick();
+}
+$('#cfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pend=c.toDataURL('image/jpeg',.7);$('#cmsg').textContent='Image ready ✓'};im.src=r.result};r.readAsDataURL(f)});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,#fcard');if(!b)return;
+ if(b.id==='fcard')b.classList.toggle('f');
+ else if(b.dataset.fl){F.lang=b.dataset.fl;sv();cur=null;pick()}
+ else if(b.dataset.r!==undefined){const v=+b.dataset.r;F.sc[cur.id]=v===0?0:Math.min(3,(F.sc[cur.id]||0)+v);sv();pick()}
+ else if(b.id==='fcsay')say();
+ else if(b.id==='fcdel'){F.custom=F.custom.filter(x=>x.id!==cur.id);sv();cur=null;pick()}
+ else if(b.id==='fcreset'){ask(b,()=>{F.sc={};sv();pick()})}
+ else if(b.id==='fcadd')addCard();
+});
+pick();
+})();
+</script>
+<script>
+(()=>{
+const pc={JP:'var(--jp)',FR:'var(--fr)',IT:'var(--ac)',DE:'var(--de)',KR:'var(--kr)',ALL:'#ec6fa5'},pe={JP:'🗾',FR:'🥐',IT:'🍝',DE:'🥨',KR:'🍜',ALL:'✨'},pt={JP:'Japanese',FR:'French',IT:'Italian',DE:'German',KR:'Korean',ALL:'Study aesthetic & planners'};
+const TOP={JP:[['Hiragana & katakana charts','hiragana katakana chart aesthetic'],['Japanese study notes','japanese study notes aesthetic'],['Genki grammar notes','genki japanese grammar notes'],['Kanji mnemonics','kanji mnemonics study']],FR:[['French verb conjugation charts','french verb conjugation chart'],['French vocabulary flashcards','french vocabulary flashcards printable'],['French study notes','french study notes aesthetic'],['French phrases for beginners','french phrases beginners']],IT:[['Italian study notes','italian study notes aesthetic'],['Italian verb charts','italian verb conjugation chart'],['Italian vocabulary printables','italian vocabulary printable'],['Italian phrases for beginners','italian phrases beginners']],DE:[['German grammar notes','german grammar notes aesthetic'],['German der/die/das chart','german articles der die das chart'],['German vocabulary flashcards','german vocabulary flashcards'],['German phrases for beginners','german phrases beginners']],KR:[['Hangul chart & practice','hangul chart aesthetic'],['Korean study notes','korean study notes aesthetic'],['Korean grammar notes','korean grammar notes beginner'],['TOPIK vocabulary flashcards','topik vocabulary flashcards']],ALL:[['Language learning planners','language learning planner printable'],['Aesthetic study desk setups','aesthetic study desk setup'],['Study motivation boards','study motivation aesthetic'],['Language tracker journal','language learning tracker bullet journal']]};
+$('#pin .sub').textContent='Pinterest topics for your languages. Tap a card to open the search. If the Pinterest app opens on its home feed instead, tap 📋 to copy the topic and paste it into Pinterest’s search bar.';
+$('#pinbox').innerHTML=Object.keys(TOP).map(k=>`<h3 style='font-family:Fraunces,Georgia,serif;margin:18px 0 8px'>${pe[k]} ${pt[k]}</h3><div class='pins'>`+TOP[k].map(t=>{const u='https://www.pinterest.com/search/pins/?q='+encodeURIComponent(t[1]);return `<div class='pin' style='--c:${pc[k]}'><a class='ph' href='${u}' target='_blank' rel='noopener'>${pe[k]}</a><div class='t'><a href='${u}' target='_blank' rel='noopener'>${t[0]}</a><button data-copy='${t[1]}' title='Copy search'>📋</button></div></div>`}).join('')+`</div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-copy]');if(!b)return;try{navigator.clipboard.writeText(b.dataset.copy);b.textContent='✓'}catch(x){}setTimeout(()=>b.textContent='📋',1500)});
+
+const KN='langnotes-v1',W=1200,H=1600,NB={JP:'🇯🇵 Japanese',FR:'🇫🇷 French',IT:'🇮🇹 Italian',DE:'🇩🇪 German',KR:'🇰🇷 Korean',GEN:'📒 General'};
+let N={nb:'GEN',pg:{},cnt:{},tool:'p',col:'#1f2430',sz:5,pp:'lined',bg:'#fff8e7',only:true,data:{},redo:[]};
+try{const r=localStorage.getItem(KN);if(r)N=Object.assign(N,JSON.parse(r))}catch(e){}
+const NH=`<section class='sec' id='notes' contenteditable='false'><h2>Handwritten notes</h2><p class='sub'>Built for Apple Pencil on iPad: pressure-sensitive pen, highlighter and eraser. Pages save automatically in this browser. Finger swipes scroll the page; the Pencil draws.</p><div class='card nt-bar'><select id='nnb'></select><button data-nact='prev'>◀</button><b id='npg'>1 / 1</b><button data-nact='next'>▶</button><button data-nact='add'>＋ Page</button><input id='nt' placeholder='Page title' style='width:150px'><span style='flex:1'></span><button data-tool='p'>✏️ Pen</button><button data-tool='h'>🖍 Highlight</button><button data-tool='e'>🩹 Erase</button>${['#1f2430','#e74c3c','#2f6fd6','#2e9e6b','#f08c1a','#8e5bd6','#ec6fa5','#ffffff'].map(c=>`<button class='sw' data-col='${c}' style='background:${c}' aria-label='colour'></button>`).join('')}<input id='nsz' type='range' min='2' max='24' value='5' title='Size'><button data-nact='undo'>↶</button><button data-nact='redo'>↷</button><button data-nact='clear'>🗑</button><button data-nact='img'>📷 Image</button><select id='npp'><option value='lined'>Lined</option><option value='grid'>Grid</option><option value='dots'>Dots</option><option value='plain'>Plain</option></select><select id='nbg'><option value='#fff8e7'>Cream</option><option value='#ffffff'>White</option><option value='#e8f5ec'>Mint</option><option value='#e8f1fb'>Sky</option><option value='#fdeeee'>Blush</option><option value='#1f2430'>Dark</option></select><label class='small'><input type='checkbox' id='nonly' checked> Pencil only</label><span class='small' id='nmsg'></span></div><div class='nt-wrap'><canvas id='np'></canvas><canvas id='ni'></canvas><canvas id='nl'></canvas></div><div id='nout'></div></section>`;
+if(!$('#notes'))$('#plan').insertAdjacentHTML('beforebegin',NH);
+const pcv=$('#np'),icv=$('#ni'),lcv=$('#nl');[pcv,icv,lcv].forEach(c=>{c.width=W;c.height=H});
+const ic=icv.getContext('2d'),lc=lcv.getContext('2d');
+const key=()=>N.nb+':'+(N.pg[N.nb]||0),page=()=>N.data[key()]||(N.data[key()]={s:[],t:''});
+const sv=()=>{try{localStorage.setItem(KN,JSON.stringify(N));$('#nmsg').textContent=''}catch(e){$('#nmsg').textContent='Storage full – clear some pages.'}};
+function paper(){
+ const c=pcv.getContext('2d');c.fillStyle=N.bg;c.fillRect(0,0,W,H);c.strokeStyle='rgba(128,128,128,.28)';c.fillStyle='rgba(128,128,128,.45)';c.lineWidth=2;
+ if(N.pp==='lined')for(let y=110;y<H;y+=56){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ if(N.pp==='grid'){for(let y=40;y<H;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}for(let x=40;x<W;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}}
+ if(N.pp==='wongoji'){c.lineWidth=2;for(let r=0;r<28;r++)for(let k=0;k<20;k++)c.strokeRect(50+k*55,40+r*55,55,55)}
+ if(N.pp==='dots')for(let y=40;y<H;y+=40)for(let x=40;x<W;x+=40)c.fillRect(x-2,y-2,4,4);
+}
+function stroke(c,s,al){
+ c.save();c.lineCap=c.lineJoin='round';c.globalCompositeOperation=s.t==='e'?'destination-out':'source-over';c.strokeStyle=s.t==='e'?'#000':s.c;c.globalAlpha=al||1;
+ const p=s.p.length<2?[s.p[0],s.p[0]]:s.p;
+ if(s.t==='h'){c.lineWidth=s.w;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+ else for(let i=1;i<p.length;i++){c.lineWidth=s.t==='e'?s.w:s.w*(.35+p[i][2]*1.3);c.beginPath();c.moveTo(p[i-1][0],p[i-1][1]);c.lineTo(p[i][0],p[i][1]);c.stroke()}
+ c.restore();
+}
+function redraw(){ic.clearRect(0,0,W,H);page().s.forEach(s=>stroke(ic,s,s.t==='h'?.35:1))}
+function tools(){$$('#notes [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===N.tool));$$('#notes [data-col]').forEach(b=>b.classList.toggle('sel',b.dataset.col===N.col))}
+function ui(){
+ const n=N.cnt[N.nb]||1;
+ $('#nnb').innerHTML=Object.keys(NB).map(k=>`<option value='${k}'${k===N.nb?' selected':''}>${NB[k]}</option>`).join('');
+ $('#npg').textContent=((N.pg[N.nb]||0)+1)+' / '+n;$('#nt').value=page().t||'';$('#npp').value=N.pp;$('#nbg').value=N.bg;$('#nsz').value=N.sz;$('#nonly').checked=N.only;
+ tools();paper();redraw();
+}
+let cs=null,last=null,scr=null;
+const pos=e=>{const r=icv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*W),Math.round((e.clientY-r.top)/r.height*H),e.pointerType==='pen'?+(e.pressure||.5).toFixed(2):.5]};
+function live(){lc.clearRect(0,0,W,H);stroke(lc,cs,1)}
+icv.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'&&N.only){scr=e.clientY;icv.setPointerCapture(e.pointerId);return}
+ e.preventDefault();icv.setPointerCapture(e.pointerId);
+ cs={t:N.tool,c:N.col,w:N.tool==='p'?N.sz:N.sz*4,p:[pos(e)]};last=cs.p[0];
+ if(cs.t==='h')live();else stroke(ic,{t:cs.t,c:cs.c,w:cs.w,p:[last,last]});
+});
+icv.addEventListener('pointermove',e=>{
+ if(scr!==null){window.scrollBy(0,scr-e.clientY);scr=e.clientY;return}
+ if(!cs)return;
+ const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];
+ (evs.length?evs:[e]).forEach(ev=>{const q=pos(ev);if(Math.hypot(q[0]-last[0],q[1]-last[1])<1.5)return;cs.p.push(q);if(cs.t!=='h')stroke(ic,{t:cs.t,c:cs.c,w:cs.w,p:[last,q]});last=q});
+ if(cs.t==='h')live();
+});
+const end=()=>{scr=null;if(!cs)return;if(cs.t==='h'){lc.clearRect(0,0,W,H);stroke(ic,cs,.35)}page().s.push(cs);N.redo=[];cs=null;sv()};
+['pointerup','pointercancel'].forEach(t=>icv.addEventListener(t,end));
+icv.addEventListener('contextmenu',e=>e.preventDefault());
+function img(){const t=document.createElement('canvas');t.width=W;t.height=H;const c=t.getContext('2d');c.drawImage(pcv,0,0);c.drawImage(icv,0,0);$('#nout').innerHTML=`<div class='card' style='margin-top:12px;text-align:center'><p class='small'>Press and hold the image, then choose “Save to Photos” (or Copy).</p><img src='${t.toDataURL('image/png')}' alt='Your note' style='max-width:100%;border-radius:10px'></div>`}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#notes button');if(!b)return;const d=b.dataset,n=N.cnt[N.nb]||1,p=N.pg[N.nb]||0;
+ if(d.tool){N.tool=d.tool;tools();sv()}
+ else if(d.col){N.col=d.col;if(N.tool==='e')N.tool='p';tools();sv()}
+ else if(d.nact==='prev'&&p>0){N.pg[N.nb]=p-1;N.redo=[];ui();sv()}
+ else if(d.nact==='next'&&p<n-1){N.pg[N.nb]=p+1;N.redo=[];ui();sv()}
+ else if(d.nact==='add'){N.cnt[N.nb]=n+1;N.pg[N.nb]=n;N.redo=[];ui();sv()}
+ else if(d.nact==='undo'){const s=page().s.pop();if(s)N.redo.push(s);redraw();sv()}
+ else if(d.nact==='redo'){const s=N.redo.pop();if(s)page().s.push(s);redraw();sv()}
+ else if(d.nact==='clear'){ask(b,()=>{page().s=[];N.redo=[];redraw();sv()})}
+ else if(d.nact==='img')img();
+});
+$('#nnb').addEventListener('change',e=>{N.nb=e.target.value;N.redo=[];ui();sv()});
+$('#npp').addEventListener('change',e=>{N.pp=e.target.value;paper();sv()});
+$('#nbg').addEventListener('change',e=>{N.bg=e.target.value;paper();sv()});
+$('#nsz').addEventListener('input',e=>{N.sz=+e.target.value;sv()});
+$('#nonly').addEventListener('change',e=>{N.only=e.target.checked;sv()});
+$('#nt').addEventListener('input',e=>{page().t=e.target.value;sv()});
+ui();
+})();
+</script>
+<script>
+if(!$('#apps a[href*="nihonez"]'))$('#apps ul').insertAdjacentHTML('afterbegin','<li><input type="checkbox"><a href="https://nihonez.com" target="_blank" rel="noopener">NihonEZ</a> — Japanese practice 🇯🇵</li>');
+</script>
+<script>
+(()=>{const b=$('#nbg');if(b&&!b.querySelector('option[value="#e6dcc3"]')){b.insertAdjacentHTML('beforeend','<option value="#e6dcc3">Kraft</option><option value="#fdf0a0">Sticky yellow</option><option value="#f8c9dc">Pink</option><option value="#cfe3f7">Sticky blue</option>');try{const s=JSON.parse(localStorage.getItem('langnotes-v1'));if(s&&s.bg)b.value=s.bg}catch(e){}}})();
+</script>
+<script>
+(()=>{
+const KS='langstyle-v1',FO={retro:['Retro','Shrikhand'],clean:['Clean','Outfit'],serif:['Serif','Playfair Display'],hand:['Hand','Caveat Brush'],type:['Type','Special Elite']},TH={auto:'🖥 Auto',light:'☀️ Light',dark:'🌙 Dark',night:'🌌 Night'};
+let S={th:'auto',fo:'retro',dec:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
+const R=document.documentElement;
+function ap(){
+ S.th==='auto'?R.removeAttribute('data-theme'):R.setAttribute('data-theme',S.th);
+ R.setAttribute('data-font',S.fo);R.setAttribute('data-decor',S.dec?'on':'off');
+ $$('#stylep [data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===S.th));
+ $$('#stylep [data-fo]').forEach(b=>b.classList.toggle('on',b.dataset.fo===S.fo));
+ $('#dec').checked=S.dec;
+ try{localStorage.setItem(KS,JSON.stringify(S))}catch(e){}
+}
+$('#edit').insertAdjacentHTML('beforebegin',`<button id='stylebtn'>🎨 Style</button>`);
+$('nav').insertAdjacentHTML('beforeend',`<div class='card' id='stylep' hidden><h4>Theme</h4><div class='chips'>${Object.keys(TH).map(k=>`<button data-th='${k}'>${TH[k]}</button>`).join('')}</div><h4>Font style</h4><div class='chips'>${Object.keys(FO).map(k=>`<button data-fo='${k}' style='font-family:${FO[k][1]},sans-serif'>${FO[k][0]}</button>`).join('')}</div><h4>Extras</h4><label class='small'><input type='checkbox' id='dec'> Tape &amp; binder-clip decorations</label></div>`);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&b.id==='stylebtn'){$('#stylep').hidden=!$('#stylep').hidden;return}
+ if(b&&b.dataset.th){S.th=b.dataset.th;ap();return}
+ if(b&&b.dataset.fo){S.fo=b.dataset.fo;ap();return}
+ if(!e.target.closest('#stylep'))$('#stylep').hidden=true;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#stylep').hidden=true});
+$('#dec').addEventListener('change',e=>{S.dec=e.target.checked;ap()});
+ap();
+})();
+</script>
+<script>
+(()=>{
+const KV='langview-v1',VW={auto:'🔄 Auto',laptop:'💻 Laptop',ipad:'📱 iPad',phone:'📲 Phone'};
+let V='auto';try{V=localStorage.getItem(KV)||'auto'}catch(e){}
+const R=document.documentElement;
+function ap(){R.setAttribute('data-view',V);$$('#stylep [data-vw]').forEach(b=>b.classList.toggle('on',b.dataset.vw===V));try{localStorage.setItem(KV,V)}catch(e){}}
+$('#stylep').insertAdjacentHTML('afterbegin',`<h4>View</h4><div class='chips'>${Object.keys(VW).map(k=>`<button data-vw='${k}'>${VW[k]}</button>`).join('')}<button id='fsb'>⛶ Fullscreen</button></div><p class='small' id='vmsg' style='margin:6px 0 0'>Laptop = wide full screen · iPad = touch-friendly column · Phone = app style with bottom tabs.</p>`);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vw){V=b.dataset.vw;ap()}
+ else if(b.id==='fsb'){try{if(document.fullscreenElement)document.exitFullscreen();else R.requestFullscreen().catch(()=>{$('#vmsg').textContent='Fullscreen is blocked here. Open the page in its own tab, or press F11 (Windows) / Ctrl+Cmd+F (Mac).'})}catch(x){$('#vmsg').textContent='Fullscreen isn’t available in this browser.'}}
+});
+ap();
+})();
+</script>
+<script>
+(()=>{
+const KG=['Hangul vowels & consonants','Finish Hangul, batchim, greetings','Numbers (native & Sino-Korean), 이에요/예요','Present tense -아요/어요, particles 은/는 이/가','Objects 을/를, places 에/에서','Past tense & negation','Time, days, 에 / 부터 / 까지','Want to & can: -고 싶다, -ㄹ 수 있다','Future -ㄹ 거예요 & connectors','Ordering food & shopping dialogues','Short reading & listening practice','TOPIK I mock test + review'];
+const WK=['45 min Hangul / grammar lesson','30 min vocab (Anki) + 20 min listening','45 min grammar exercises','30 min short reading + dictation','45 min speaking / shadowing','60 min show with Korean subtitles'];
+const w=$('#weeks');
+if(w&&!w.querySelector('th.kr')){w.rows[0].cells[5].insertAdjacentHTML('beforebegin',`<th class='kr'>Korean</th>`);for(let i=1;i<w.rows.length;i++)w.rows[i].cells[5].insertAdjacentHTML('beforebegin',`<td><input type='checkbox'>${KG[i-1]||''}</td>`)}
+const p=$('#plan table');
+if(p&&!p.querySelector('th.kr')){p.rows[0].insertAdjacentHTML('beforeend',`<th class='kr'>Korean</th>`);for(let i=1;i<=6;i++)p.rows[i].insertAdjacentHTML('beforeend',`<td>${WK[i-1]}</td>`);const c=p.rows[7]&&p.rows[7].cells[1];if(c)c.colSpan=4}
+const lg=$('#log table');
+if(lg&&!lg.querySelector('td.kr'))lg.tBodies[0].insertAdjacentHTML('beforeend',`<tr><td class='kr'>Read Hangul fluently</td><td>Week 2</td><td><input type='checkbox'></td><td>&nbsp;</td></tr><tr><td class='kr'>First 5-minute conversation in Korean</td><td>Week 8</td><td><input type='checkbox'></td><td>&nbsp;</td></tr><tr><td class='kr'>TOPIK I mock: 80+/200 (Level 1), stretch 140+ (Level 2)</td><td>Week 12</td><td><input type='checkbox'></td><td>&nbsp;</td></tr>`);
+const A=(u,t,d)=>`<li><a href='${u}' target='_blank' rel='noopener'>${t}</a> — ${d}</li>`;
+const g=(id,html)=>{const el=$(id);if(el&&!el.querySelector('[data-kr]'))el.insertAdjacentHTML('afterbegin',html)};
+g('#resgrid',`<div class='card' data-kr><h3>🇰🇷 Korean</h3><h4>Courses & grammar</h4><ul>${A('https://talktomeinkorean.com','Talk To Me In Korean','free lessons + Hangul course, podcasts')}${A('https://www.howtostudykorean.com','How to Study Korean','free step-by-step grammar units')}${A('https://www.sejonghakdang.org','Sejong Hakdang','free online courses from King Sejong Institute')}${A('https://www.google.com/search?q=Korean+Grammar+in+Use+Darakwon','Korean Grammar in Use (book)','paid textbook series')}</ul><h4>Videos & listening</h4><ul>${A('https://www.youtube.com/@KoreanUnnie','Korean Unnie (YouTube)','beginner lessons')}${A('https://www.youtube.com/@GoBillyKorean','Go! Billy Korean (YouTube)','clear grammar videos')}${A('https://www.youtube.com/@TalkToMeInKorean','Talk To Me In Korean (YouTube)','lessons + vlogs')}</ul><h4>Tools</h4><ul>${A('https://en.dict.naver.com','Naver Dictionary','English–Korean')}${A('https://papago.naver.com','Papago','translator')}${A('https://apps.ankiweb.net','Anki','flashcards')}</ul><h4>Shows</h4><ul>${A('https://www.netflix.com','Reply 1988 / Extraordinary Attorney Woo','everyday speech, use Korean subtitles')}${A('https://www.netflix.com','Hospital Playlist / Crash Landing on You','later, faster')}</ul></div>`);
+g('#ws .grid',`<div class='card' data-kr><h3>🇰🇷 Korean</h3><ul>${A('https://talktomeinkorean.com','TTMIK Hangul Master','free course with practice')}${A('https://www.howtostudykorean.com','How to Study Korean','exercises per lesson')}${A('https://www.google.com/search?q=hangul+practice+worksheets+pdf','Hangul writing sheets (search)','printable PDFs')}${A('https://www.google.com/search?q=TOPIK+I+vocabulary+list+pdf','TOPIK I vocabulary lists (search)','printable PDFs')}</ul></div>`);
+g('#mock .grid',`<div class='card' data-kr><h3>🇰🇷 TOPIK I (Level 1–2)</h3><ul>${A('https://www.topik.go.kr','TOPIK official site','past exam papers and audio')}${A('https://www.topikguide.com','TOPIK Guide','free practice tests')}${A('https://www.google.com/search?q=King+Sejong+Institute+Korean+level+test','Sejong level test (search)','check your level')}</ul></div>`);
+if($('#apps ul')&&!$('#apps a[href*="papago"]'))$('#apps ul').insertAdjacentHTML('afterbegin','<li><input type="checkbox"><a href="https://papago.naver.com" target="_blank" rel="noopener">Papago</a> — Korean translator 🇰🇷</li><li><input type="checkbox"><a href="https://en.dict.naver.com" target="_blank" rel="noopener">Naver Dictionary</a> — Korean</li><li><input type="checkbox"><a href="https://talktomeinkorean.com" target="_blank" rel="noopener">Talk To Me In Korean</a> — lessons</li>');
+$('.note').innerHTML='<b>Starting from zero:</b> in 3 months, realistic targets are Japanese ≈ JLPT N5, Korean ≈ TOPIK I (Level 1–2), French/Italian ≈ A2, German ≈ A1. Korean Levels 4–5 (TOPIK II) are a longer goal of roughly 1–2 years; this plan builds the base. Everything here is editable.';
+$('h1 span').textContent='🇯🇵 🇰🇷 🇫🇷 🇮🇹 🇩🇪';
+$('main>p.sub').textContent='Japanese · Korean · French/Italian · German — 12 weeks. Adjust the daily goals to fit your day.';
+})();
+</script>
+<script>
+(()=>{
+const np=$('#npp');if(np&&!np.querySelector('option[value="wongoji"]')){np.insertAdjacentHTML('beforeend','<option value="wongoji">원고지 grid (TOPIK writing)</option>');try{const s=JSON.parse(localStorage.getItem('langnotes-v1'));if(s&&s.pp)np.value=s.pp}catch(e){}}
+const KP='langtopik-v1';let P={a:{}};try{P=Object.assign(P,JSON.parse(localStorage.getItem(KP)||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem(KP,JSON.stringify(P))}catch(e){}};
+const A=(u,t,d)=>`<li><a href='${u}' target='_blank' rel='noopener'>${t}</a>${d?' — '+d:''}</li>`;
+const C=(h,b)=>`<div class='card'><h3>${h}</h3>${b}</div>`;
+const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const DT=(s,b)=>`<details><summary>${s}</summary>${b}</details>`;
+const LQ=[
+{s:[['F','민수 씨, 내일 회의가 몇 시예요?'],['M','오후 세 시인데 두 시 반으로 바뀌었대요.'],['F','아, 그래요? 알려 줘서 고마워요.']],q:'회의는 몇 시에 합니까?',o:['두 시','두 시 반','세 시','세 시 반'],c:1,e:'The old time (세 시) is the trap; the changed time is 두 시 반.'},
+{s:[['F','이 책 다 읽었어요?'],['M','아니요, 반쯤 읽었는데 너무 어려워서 잠깐 쉬고 있어요.']],q:'남자는 지금 무엇을 하고 있습니까?',o:['책을 사고 있다','책을 다 읽었다','읽던 책을 잠시 멈췄다','쉬운 책을 찾고 있다'],c:2,e:'반쯤 읽었다 + 잠깐 쉬고 있다 = he paused his reading.'},
+{s:[['F','안내 말씀드리겠습니다. 오늘 오후 두 시부터 네 시까지 도서관 일 층 엘리베이터를 점검합니다. 이용하시는 분들께서는 계단이나 이 층 엘리베이터를 이용해 주시기 바랍니다.']],q:'들은 내용과 같은 것을 고르십시오.',o:['엘리베이터를 하루 종일 점검한다','이 층 엘리베이터는 쓸 수 있다','도서관이 두 시에 문을 닫는다','계단은 이용할 수 없다'],c:1,e:'The second-floor elevator is offered as the alternative.'},
+{s:[['M','요즘은 책보다 영상을 보는 사람이 많아졌습니다. 하지만 저는 책을 읽는 시간이 꼭 필요하다고 생각합니다. 책은 천천히 생각하게 해 주기 때문입니다.']],q:'남자의 중심 생각은 무엇입니까?',o:['영상이 책보다 유익하다','책 읽기는 깊이 생각하는 데 도움이 된다','요즘 사람들은 책을 많이 읽는다','영상은 천천히 볼수록 좋다'],c:1,e:'하지만 … 꼭 필요하다고 생각합니다 marks the speaker’s real opinion.'},
+{s:[['F','새로 나온 앱이 편리하다고 해서 써 봤는데요, 기능은 많은데 사용법이 너무 복잡하더라고요.'],['M','그래요? 그럼 저는 안 써야겠네요.']],q:'여자가 앱에 대해 가진 생각은 무엇입니까?',o:['기능이 부족하다','사용하기 어렵다','가격이 비싸다','디자인이 별로다'],c:1,e:'기능은 많은데 sets up a contrast; the real complaint comes after it.'}];
+const RQ=[
+{q:'비가 많이 ( ) 경기를 취소했습니다.',o:['와서','오려고','오면','올수록'],c:0,e:'-아/어서 gives the reason: it rained a lot, so the match was cancelled.'},
+{q:'그 가수는 노래를 잘 부를 ( ) 연기도 잘한다.',o:['때문에','뿐만 아니라','만큼','대신에'],c:1,e:'-(으)ㄹ 뿐만 아니라 = not only … but also. Very common at Level 3–4.'},
+{q:'이번 방학에는 여행을 가기 ( ) 집에서 푹 쉬기로 했다.',o:['보다는','때문에','위해서','만큼'],c:0,e:'-기보다는 = rather than going; it compares two choices.'},
+{p:'도서관 이용 안내: 평일에는 오전 아홉 시부터 오후 여덟 시까지 열고, 주말에는 오후 여섯 시에 닫습니다. 책은 한 번에 다섯 권까지 열흘 동안 빌릴 수 있으며, 한 번 연장하면 닷새 더 빌릴 수 있습니다.',q:'이 글의 내용과 같은 것을 고르십시오.',o:['주말에는 여덟 시까지 연다','한 번에 열 권을 빌릴 수 있다','연장하면 모두 열닷새 동안 빌릴 수 있다','평일에는 여섯 시에 닫는다'],c:2,e:'10 days + 5 more after one extension = 15 days (열닷새). Check every number against the text.'},
+{p:'요즘 많은 사람들이 스마트폰으로 뉴스를 본다. 편리하다는 장점이 있지만, 제목만 읽고 내용을 판단하는 습관이 생기기 쉽다. 정확한 정보를 얻으려면 기사 전체를 읽고 여러 출처를 비교해 보려는 노력이 필요하다.',q:'이 글의 중심 내용으로 알맞은 것을 고르십시오.',o:['스마트폰으로 뉴스를 더 많이 봐야 한다','뉴스를 볼 때는 전체 내용과 여러 출처를 확인해야 한다','기사 제목은 내용을 가장 정확하게 보여 준다','신문이 스마트폰보다 편리하다'],c:1,e:'The main point sits in the last sentence (필요하다); 지만 flags the warning.'}];
+const M53='대학생 1,000명에게 공부 장소를 물은 결과, 2015년에는 도서관이 60%로 가장 많았으나 2025년에는 45%로 줄어들었다. 반면에 카페는 15%에서 30%로 두 배 늘어나 도서관 다음으로 많이 이용하는 곳이 되었다. 집은 20%로 변화가 없었고 기타 장소도 5%로 비슷했다. 이는 대학생들이 도서관보다 편하게 공부할 수 있는 곳을 선호하게 되었기 때문인 것으로 보인다.';
+const lv=t=>t>=230?6:t>=190?5:t>=150?4:t>=120?3:0;
+const V={
+ov:()=>`<div class='grid'>${C('Exam at a glance',`<div class='wrap'><table style='min-width:0'><tr><th>Section</th><th>Qs</th><th>Time</th><th>Pts</th></tr><tr><td>Listening</td><td>50</td><td>60 min</td><td>100</td></tr><tr><td>Writing</td><td>4</td><td>50 min</td><td>100</td></tr><tr><td>Reading</td><td>50</td><td>70 min</td><td>100</td></tr></table></div><p class='small'>Pass marks on the paper test (out of 300): Level 3 = 120 · <b>Level 4 = 150</b> · <b>Level 5 = 190</b> · Level 6 = 230. The newer internet-based test has fewer questions and its own score scale, so check topik.go.kr for the format you will sit.</p>`)}${C('Score calculator',`<div class='chips'><label class='small'>Listening <input id='tkl' type='number' min='0' max='100' value='50' style='width:64px'></label><label class='small'>Reading <input id='tkr' type='number' min='0' max='100' value='50' style='width:64px'></label><label class='small'>Writing <input id='tkwr' type='number' min='0' max='100' value='50' style='width:64px'></label></div><p id='tkres'></p><p class='small'>Enter your practice scores to see your level and the gap to the next one.</p>`)}${C('Level 4 vs Level 5',UL(['<b>Level 4 (150/300)</b> is about 50% overall, for example 55 listening + 50 reading + 45 writing. Q53 matters most here.','<b>Level 5 (190/300)</b> is about 63%, for example 70 + 65 + 55. You need a solid Q54 essay and fast, accurate reading.','There is no penalty for wrong answers in listening and reading, so never leave a blank.','Writing is a full third of the score and the part many learners lose points on, so start early.']))}${C('Realistic roadmap',UL(['<b>Months 1–3 (this planner):</b> Hangul, basic grammar, TOPIK I Level 1–2.','<b>Months 4–6:</b> intermediate grammar (Korean Grammar in Use), 10–15 new words a day, easy past-paper sections, two short writings a week.','<b>Months 7–12:</b> full past papers under time, Q53/Q54 with corrections, news reading, a mock test every two weeks.','Commonly cited guidance is about 300–400 study hours for Level 3–4 and 500+ for Level 5–6 on top of a TOPIK I base. Most people need longer.']))}${C('What learners keep repeating',UL(['Practise with real past papers, not only textbooks.','Write by hand on 원고지 grid paper and get corrections from a tutor or language partner.','Learn answer templates, then adapt them so they don’t sound memorised.','Study with others: it is lonely alone. Free classes at community or foreign-resident centres in Korea are worth using.']))}</div>`,
+li:()=>`<div class='grid'>${C('Listening tips',UL(['Use every pause: read all four options before the audio and underline what differs (time, place, reason, feeling).','Guess the question type from the options: numbers → details, opinions → attitude.','The right option usually paraphrases what you hear. An option that repeats the speaker’s exact words is often the trap.','After 그런데, 하지만, 사실은, 그래도, the key information usually follows.','Note 2–3 words per speaker (who / what / why). Don’t try to write everything.','Long talks (lectures, interviews, documentaries): get the topic from the first sentences, then the speaker’s attitude near the end (-다고 생각합니다, -ㄹ 필요가 있습니다).','Most clips play only once, so practise listening once, then check.']))}${C('20-minute daily routine',UL(['5 min: listen with no text and answer.','5 min: listen again with the transcript, mark new words.','5 min: shadow aloud (repeat right after the speaker).','5 min: dictate 3 sentences and check them.','Weekly: one full 50-question section in 60 minutes.']))}${C('Typical question groups',UL(['Short dialogues: pictures, graphs, next line.','Place / topic / reason of a conversation.','Match the content with what you heard.','Main idea, opinion and attitude.','Long talks and interviews (the last 20 questions are the hardest).','Order and wording differ by exam. Check a recent past paper.']))}</div>`,
+re:()=>`<div class='grid'>${C('Reading tips',UL(['Pace: 70 minutes for 50 questions is about 84 seconds each. Suggested checkpoints: Q1–20 in ~20 min, Q21–40 in ~28 min, leaving ~22 min for the last 10.','Read the question and options first, then find the answer in the text.','Main idea: check the first and last sentences and the sentence after 그러나 / 하지만 / 따라서.','Ordering questions: the first sentence has no back-pointing word (이, 그, 이러한, 그래서). Chain the rest by connectors.','Wrong options usually twist one detail (a number, the subject, cause and effect reversed) or use absolute words (항상, 모두, 전혀).','Skip and return, but guess before leaving.']))}${C('Build the language',UL(['Learn grammar pairs: -는 반면, -(으)ㄹ 뿐만 아니라, -기 마련이다, -(으)ㄴ 셈이다, -기는커녕.','Learn Sino-Korean word roots (가능 / 불가능, 증가 / 감소).','Read one news article a day and summarise it in one sentence.','Time yourself: one passage + questions in under 90 seconds.']))}${C('Reading sources',`<ul>${A('https://news.naver.com','Naver News','daily articles')}${A('https://www.koreaherald.com','Korea Herald','English cross-check')}${A('https://www.topik.go.kr','Past papers','official site')}</ul>`)}</div>`,
+wr:()=>`<div class='grid'>${C('Q51–52 · sentence completion (10 pts each)',UL(['Write one sentence per blank (ㄱ, ㄴ).','Match the writing style of the text: 합니다 / 해요 in emails and notices, plain -다 in explanatory texts.','Make the sentence connect logically to the sentences before and after (reason, request, contrast).','Reuse key words from the text. If unsure, a simple correct sentence beats a blank.','Useful: -아/어 주실 수 있을까요?, -기 때문이다, -(으)면 -ㄹ 수 있다, -(으)ㄴ/는 것이 좋다.'])+DT('Practice 1 (email)',`<div class='tkm k'>안녕하세요? 다음 주 목요일에 열리는 동호회 모임에 (ㄱ). 갑자기 일이 생겨서 참석하기 어렵습니다. 죄송하지만 모임 시간을 (ㄴ)?</div><p class='small'>Model: ㄱ 참석하지 못할 것 같습니다 · ㄴ 바꿀 수 있을까요</p>`)+DT('Practice 2 (explanation)',`<div class='tkm k'>사람들은 보통 스트레스를 받으면 단 음식을 찾는다. 단 음식을 먹으면 기분이 좋아지기 때문이다. 하지만 단 음식을 (ㄱ) 오히려 건강에 나쁠 수 있다. 따라서 스트레스를 받을 때는 음식보다 운동으로 (ㄴ) 것이 좋다.</div><p class='small'>Model: ㄱ 너무 많이 먹으면 · ㄴ 풀어 주는</p>`))}${C('Q53 · describe the information (30 pts, 200–300 characters)',UL(['One paragraph, no title, plain written style (-다).','Order: what was surveyed → biggest or main trend → comparisons with numbers → reason or outlook if the data gives one.','Describe only what the data shows. No personal opinion.','Phrases: -(으)로 나타났다, 증가했다 / 감소했다, 가장 많았다, -에 비해, -(으)ㄴ 반면, 두 배로 늘었다, 변화가 없었다.'])+DT('Practice: study places (2015 vs 2025)',`<div class='tkm k'>대학생 1,000명 · 공부 장소<br>2015년: 도서관 60% · 카페 15% · 집 20% · 기타 5%<br>2025년: 도서관 45% · 카페 30% · 집 20% · 기타 5%</div><p class='small'>Write your answer in the counter below, then compare.</p>`)+DT('Model answer',`<div class='tkm k'>${M53}</div><p class='small'>${[...M53].length} characters including spaces</p>`))}${C('Q54 · argumentative essay (50 pts, 600–700 characters)',UL(['Answer every bullet in the prompt. Don’t copy the prompt text.','Plain written style (-다 / -ㄴ다). No spoken forms.','Rough budget: intro ~100, three body paragraphs ~150 each, conclusion ~100.','Use varied connectors: 우선, 또한, 반면에, 그러나, 따라서, 이처럼, 결론적으로.','Opinion endings: -다고 생각한다, -ㄹ 필요가 있다, -아/어야 할 것이다.'])+DT('Practice prompt + skeleton',`<div class='tkm k'>최근 재택근무를 하는 회사가 늘고 있습니다. 아래 내용을 중심으로 재택근무에 대한 자신의 생각을 600~700자로 쓰십시오. 단, 문제를 그대로 옮겨 쓰지 마십시오.<br>○ 재택근무의 장점은 무엇입니까?<br>○ 재택근무의 문제점은 무엇입니까?<br>○ 재택근무가 성공하려면 어떤 노력이 필요합니까?</div><div class='tkm k'><b>서론</b> 최근 ~이/가 늘어나면서 ~에 대한 관심이 높아지고 있다.<br><b>본론 1</b> 첫째, ~다는 장점이 있다. 둘째, ~기 때문이다.<br><b>본론 2</b> 그러나 ~다는 문제점도 있다. 특히 ~.<br><b>본론 3</b> 이러한 문제를 해결하기 위해서는 ~아/어야 한다. 개인은 ~, 회사는 ~.<br><b>결론</b> 결론적으로 ~ㄹ 필요가 있다.</div>`)+DT('Model opening and conclusion',`<div class='tkm k'><b>서론</b> 최근 재택근무를 도입하는 회사가 빠르게 늘어나고 있다. 재택근무는 우리가 일하는 방식을 크게 바꾸고 있는데, 이에 대한 평가는 사람마다 다르다. 따라서 재택근무의 장점과 문제점을 살펴보고 성공을 위한 방안을 생각해 보고자 한다.<br><b>결론</b> 결론적으로 재택근무는 장점이 많은 근무 방식이지만 소통이 부족해지고 일과 휴식을 구분하기 어렵다는 문제를 함께 안고 있다. 따라서 회사와 개인이 함께 노력해야 재택근무가 자리를 잡을 수 있을 것이다.</div>`))}${C('✍️ Character counter',`<div class='chips'><select id='tkt'><option value='200,300'>Q53 (200–300)</option><option value='600,700'>Q54 (600–700)</option></select><span id='tkc' class='small'></span></div><textarea class='tkw' id='tkw' placeholder='Type your answer in Korean here…'></textarea><p class='small'>Counts every character including spaces and punctuation. Then hand-write the same answer on the Notes tab with the 원고지 grid paper.</p>`)}${C('Self-check',UL(['<input type=checkbox> Did I answer every part of the prompt?','<input type=checkbox> Clear structure (intro / body / conclusion)?','<input type=checkbox> Plain written style, no spoken forms?','<input type=checkbox> Varied connectors and vocabulary?','<input type=checkbox> Spacing and punctuation correct?','<input type=checkbox> Within the character range, prompt not copied?']))}</div>`,
+pr:()=>{const it=(k,x,i)=>{const id=k+i;return `<div class='card tkq' data-id='${id}'><div class='small'>${k==='L'?'Listening':'Reading'} ${i+1}</div>${k==='L'?`<button data-play='${id}'>▶ Play audio</button>`:''}${x.p?`<div class='tkm k'>${x.p}</div>`:''}<div class='k'>${x.q}</div>${x.o.map((o,j)=>`<button class='opt k' data-pq='${id}' data-po='${j}'>${j+1}) ${o}</button>`).join('')}<div class='small' id='ex${id}'></div></div>`};return `<p class='sub'>Original practice questions in TOPIK style. Listening uses your device’s Korean voice; real exams use recorded audio.</p><div class='chips'><b id='tkscore'></b><button id='tkreset'>↺ Reset</button></div><h3>🎧 Listening</h3>${LQ.map((x,i)=>it('L',x,i)).join('')}<h3>📖 Reading</h3>${RQ.map((x,i)=>it('R',x,i)).join('')}`},
+lb:()=>`<div class='grid'>${C('Free past papers',`<ul>${A('https://www.topik.go.kr','Official TOPIK site','STUDY TOPIK → 기출문제 (past questions)')}${A('https://www.topikguide.com/previous-papers','TOPIK Guide','papers, answer keys, audio, transcripts')}${A('https://www.koreantopik.com','Korean TOPIK','past papers and writing reconstructions')}${A('https://learning-korean.com/topik/83-2-writing/','83rd writing','questions, translations, model answers')}${A('https://www.koreantopik.com/2025/10/topik-102-writing-test-questions-sample.html','102nd writing','questions and sample answers')}</ul>`)}${C('Tips from creators',`<ul>${A('https://www.instagram.com/korean.joaacademy/','Instagram @korean.joaacademy','TOPIK II writing and vocabulary tips')}${A('https://www.instagram.com/explore/tags/topik/','Instagram #topik','exam tips and Level 6 stories')}${A('https://www.tiktok.com/tag/topik','TikTok #topik','quick tips')}${A('https://www.tiktok.com/tag/토픽','TikTok #토픽','Korean-language tips')}${A('https://www.youtube.com/results?search_query=WABOOM+TOPIK','YouTube: WABOOM TOPIK','practice questions and writing')}${A('https://www.youtube.com/results?search_query=Hanijemi+TOPIK','YouTube: Hanijemi','TOPIK practice')}${A('https://topik-and-beyond.transistor.fm','Podcast: TOPIK & Beyond','study tips')}</ul><p class='small'>I could not verify individual TikTok accounts, so use the hashtags. Check any quick trick against a real past paper.</p>`)}${C('Articles',`<ul>${A('https://www.koreajoongangdaily.com/korea/students-who-received-a-topik-level-6-give-advice-on-how-to-earn-the-highest-score/12611940','JoongAng Daily','Level 6 students share advice')}${A('https://medium.com/@mr5iff/tips-for-getting-topik-level-6-4934d1d1adca','Tips for getting TOPIK Level 6','Medium')}${A('https://medium.com/language-hub/my-3-month-topik-ii-study-plan-c748f2d1e275','My 3-month TOPIK II study plan','Medium')}${A('https://migii.net/en/blog/topik-level-5','Migii: TOPIK Level 5 guide','study plan and resources')}${A('https://www.koreantopik.com/2025/03/top-tips-to-prepare-for-your-topik-exam.html','Top tips for TOPIK','article')}</ul>`)}${C('Books (buy or borrow)',`<ul>${A('https://www.google.com/search?q=토픽+쓰기의+모든+것','토픽 쓰기의 모든 것','writing')}${A('https://www.google.com/search?q=Cracking+the+TOPIK+II+Writing','Cracking the TOPIK II Writing','writing')}${A('https://www.google.com/search?q=TOPIK+II+합격+레시피','TOPIK II 합격 레시피','strategies for Levels 3–6')}${A('https://www.google.com/search?q=Korean+Grammar+in+Use+Intermediate+Advanced','Korean Grammar in Use','intermediate and advanced')}</ul><p class='small'>Past papers are free from the official site. Textbooks are best bought or borrowed from a library.</p>`)}</div>`,
+sh:()=>`<div class='grid'>${C('Printable practice sheets',`<p class='small'>Opens the sheet on screen. Tap cells to type in it (it saves automatically), write on the grids in the Notes tab, or print it with your browser’s Print menu.</p><div class='rate' style='justify-content:flex-start'><button data-pf='w53'>🖨 Q53 grid (300)</button><button data-pf='w54'>🖨 Q54 grid (700)</button><button data-pf='err'>🖨 Error log</button><button data-pf='voc'>🖨 Vocabulary</button><button data-pf='wk'>🖨 Weekly planner</button></div>`)}${C('On-screen alternative',UL(['Notes tab → paper → <b>원고지 grid</b> to hand-write answers with your Pencil.','Writing tab → counter to check length while typing.']))}</div>`};
+const grid=(n,cols,mm)=>`<div style='display:grid;grid-template-columns:repeat(${cols},${mm}mm)'>${Array(n).fill(`<i style='width:${mm}mm;height:${mm}mm;border:.4px solid #666'></i>`).join('')}</div>`;
+const tb=(h,n)=>`<table style='border-collapse:collapse;width:100%'><tr>${h.map(x=>`<th style='border:1px solid #555;padding:4px'>${x}</th>`).join('')}</tr>${Array(n).fill(`<tr>${h.map(()=>`<td contenteditable='true' style='border:1px solid #555;height:11mm;padding:2px 4px'></td>`).join('')}</tr>`).join('')}</table>`;
+const SH={w53:()=>`<h2>TOPIK II Q53 practice grid</h2>${grid(300,20,8)}<p style='font-size:11px'>Practice layout, 300 cells. The real answer sheet may differ slightly.</p>`,w54:()=>`<h2>TOPIK II Q54 practice grid</h2>${grid(700,20,7)}<p style='font-size:11px'>Practice layout, 700 cells. The real answer sheet may differ slightly.</p>`,err:()=>`<h2>Error log</h2>${tb(['Date','Paper / Q','My answer','Correct','Why I missed it'],18)}`,voc:()=>`<h2>Vocabulary</h2>${tb(['Word','Meaning','Example sentence','Reviewed'],20)}`,wk:()=>`<h2>Weekly TOPIK II planner</h2>${tb(['Day','Listening','Reading','Writing','Vocab / review'],7)}`};
+function closeSheet(){const el=$('#tkprint');if(el)el.remove();delete document.documentElement.dataset.print}
+function openSheet(k){closeSheet();const el=document.createElement('div');el.id='tkprint';const sv2=P.sh&&P.sh[k];el.innerHTML=`<div class='tkbar'><button data-sh='print'>🖨 Print</button>${k[0]==='w'?`<button data-sh='notes'>✏️ Write on it (Notes tab)</button>`:`<button data-sh='row'>＋ Row</button>`}<button data-sh='close'>✕ Close</button><span style='font-size:12px;color:#555;align-self:center'>Tap cells to type. No print dialog? Use your browser’s Print or Share menu, or take a screenshot.</span></div><div id='tkshbody' data-k='${k}'>${sv2||SH[k]()}</div>`;document.body.appendChild(el);document.documentElement.dataset.print='1'}
+document.addEventListener('click',e=>{const b=e.target.closest('#tkprint button');if(!b)return;const a=b.dataset.sh;
+ if(a==='close')closeSheet();
+ else if(a==='print'){try{window.print()}catch(x){}}
+ else if(a==='row'){const t=$('#tkshbody table');if(t){const r=t.rows[t.rows.length-1].cloneNode(true);[...r.cells].forEach(c=>c.textContent='');t.rows[0].parentNode.appendChild(r);P.sh=P.sh||{};P.sh[$('#tkshbody').dataset.k]=$('#tkshbody').innerHTML;sv()}}
+ else if(a==='notes'){closeSheet();const nb=document.querySelector("nav [data-t='notes']");if(nb)nb.click();const np=$('#npp');if(np){np.value='wongoji';np.dispatchEvent(new Event('change'))}}
+});
+document.addEventListener('input',e=>{const body=e.target.closest&&e.target.closest('#tkshbody');if(body){P.sh=P.sh||{};P.sh[body.dataset.k]=body.innerHTML;sv()}});
+const itm=id=>(id[0]==='L'?LQ:RQ)[+id.slice(1)];
+function score(){const n=Object.keys(P.a).filter(id=>itm(id)&&P.a[id]===itm(id).c).length;const el=$('#tkscore');if(el)el.textContent='Score: '+n+' / '+(LQ.length+RQ.length)}
+function mark(id,j){const x=itm(id);$$(`#topik [data-pq='${id}']`).forEach(b=>{const o=+b.dataset.po;b.classList.toggle('ok',o===x.c);b.classList.toggle('bad',o===j&&j!==x.c)});const ex=$('#ex'+id);if(ex)ex.innerHTML=(j===x.c?'✓ Correct. ':'✗ Not quite. ')+x.e+(x.s?`<details><summary>Transcript</summary><div class='k'>${x.s.map(l=>l[1]).join('<br>')}</div></details>`:'')}
+function play(id){const x=itm(id);try{const ok=speechSynthesis.getVoices().some(v=>/^ko/i.test(v.lang));if(!ok&&speechSynthesis.getVoices().length){toast('No Korean voice found on this device. Install one in your system speech settings, or read the transcript after answering.')}speechSynthesis.cancel();x.s.forEach(([w,t])=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;u.pitch=w==='F'?1.25:.8;speechSynthesis.speak(u)})}catch(e){toast('Speech is not available in this browser.')}}
+function calc(){const g=s=>Math.max(0,Math.min(100,+$(s).value||0)),t=g('#tkl')+g('#tkr')+g('#tkwr'),l=lv(t),nx=[120,150,190,230].find(x=>x>t);$('#tkres').innerHTML=`<b>${t}</b> / 300 → ${l?`<span class=tkok>Level ${l}</span>`:'<span class=tkno>below Level 3</span>'}${nx?` · ${nx-t} more points for Level ${lv(nx)}`:''}`}
+function cnt(){const [a,b]=$('#tkt').value.split(',').map(Number),n=[...$('#tkw').value].length;$('#tkc').innerHTML=`${n} characters · target ${a}–${b} · `+(n<a?`<span class=tkno>${a-n} short</span>`:n>b?`<span class=tkno>${n-b} over</span>`:'<span class=tkok>in range</span>')}
+function show(t){$$('#tknav button').forEach(b=>b.classList.toggle('on',b.dataset.tk===t));$('#tkbody').innerHTML=V[t]();if(t==='ov')calc();if(t==='wr')cnt();if(t==='pr'){Object.keys(P.a).forEach(id=>itm(id)&&mark(id,P.a[id]));score()}}
+const TABS={ov:'Overview',li:'Listening',re:'Reading',wr:'Writing',pr:'Practice',lb:'Library',sh:'Sheets'};
+const H=`<section class='sec' id='topik' contenteditable='false'><h2>TOPIK II — aiming for Level 4–5</h2><p class='sub'>Finish your TOPIK I base first, then use this section for listening, reading and writing practice.</p><div class='chips' id='tknav'>${Object.keys(TABS).map(k=>`<button data-tk='${k}'>${TABS[k]}</button>`).join('')}</div><div id='tkbody'></div></section>`;
+if(!$('#topik'))$('#plan').insertAdjacentHTML('beforebegin',H);
+$('#tknav').innerHTML=Object.keys(TABS).map(k=>`<button data-tk='${k}'>${TABS[k]}</button>`).join('');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#topik button');if(!b)return;const d=b.dataset;
+ if(d.tk)show(d.tk);
+ else if(d.pq){P.a[d.pq]=+d.po;sv();mark(d.pq,+d.po);score()}
+ else if(d.play)play(d.play);
+ else if(d.pf)openSheet(d.pf);
+ else if(b.id==='tkreset'){P.a={};sv();show('pr')}
+});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='tkl'||i==='tkr'||i==='tkwr')calc();if(i==='tkw'||i==='tkt')cnt()});
+show('ov');
+})();
+</script>
+<script>
+(()=>{
+const KV='langvocab-v1';
+let V={lang:'JP',day:{},n:50,done:{},mode:'all',custom:{},wr:{},pw:10,al:'JP',as:0,ai:0};
+try{V=Object.assign(V,JSON.parse(localStorage.getItem(KV)||'{}'))}catch(e){}
+const svv=()=>{try{localStorage.setItem(KV,JSON.stringify(V))}catch(e){}};
+const C=(h,b)=>`<div class='card'><h3>${h}</h3>${b}</div>`;
+const AK=(u,t,d)=>`<li><a href='${u}' target='_blank' rel='noopener'>${t}</a>${d?' — '+d:''}</li>`;
+const LN={JP:{n:'Japanese',f:'🇯🇵',v:'ja-JP',tag:'JLPT N5 core',c:'var(--jp)'},KR:{n:'Korean',f:'🇰🇷',v:'ko-KR',tag:'TOPIK I core',c:'var(--kr)'},FR:{n:'French',f:'🇫🇷',v:'fr-FR',tag:'DELF A1–A2 core',c:'var(--fr)'},IT:{n:'Italian',f:'🇮🇹',v:'it-IT',tag:'CELI / CILS A1–A2 core',c:'var(--ac)'},DE:{n:'German',f:'🇩🇪',v:'de-DE',tag:'Goethe A1 core',c:'var(--de)'}};
+const W={
+JP:'私|わたし|I, me;あなた|あなた|you;人|ひと|person;友達|ともだち|friend;先生|せんせい|teacher;学生|がくせい|student;家族|かぞく|family;母|はは|mother (my);父|ちち|father (my);子供|こども|child;水|みず|water;お茶|おちゃ|tea;ご飯|ごはん|rice, meal;肉|にく|meat;魚|さかな|fish;野菜|やさい|vegetables;果物|くだもの|fruit;食べる|たべる|to eat;飲む|のむ|to drink;行く|いく|to go;来る|くる|to come;帰る|かえる|to return home;見る|みる|to see, watch;聞く|きく|to listen, ask;話す|はなす|to speak;読む|よむ|to read;書く|かく|to write;買う|かう|to buy;する|する|to do;言う|いう|to say;ある|ある|to exist (things);いる|いる|to exist (people, animals);分かる|わかる|to understand;会う|あう|to meet;待つ|まつ|to wait;持つ|もつ|to hold, have;使う|つかう|to use;勉強|べんきょう|study;仕事|しごと|work, job;学校|がっこう|school;会社|かいしゃ|company;駅|えき|station;家|いえ|house, home;部屋|へや|room;電車|でんしゃ|train;車|くるま|car;道|みち|road, way;店|みせ|shop;国|くに|country;町|まち|town;今日|きょう|today;明日|あした|tomorrow;昨日|きのう|yesterday;今|いま|now;朝|あさ|morning;夜|よる|night;時間|じかん|time, hours;毎日|まいにち|every day;週|しゅう|week;年|ねん|year;大きい|おおきい|big;小さい|ちいさい|small;新しい|あたらしい|new;古い|ふるい|old (things);高い|たかい|high, expensive;安い|やすい|cheap;いい|いい|good;悪い|わるい|bad;多い|おおい|many;少ない|すくない|few;おいしい|おいしい|delicious;楽しい|たのしい|fun;忙しい|いそがしい|busy;難しい|むずかしい|difficult;易しい|やさしい|easy;好き|すき|to like, liked;きれい|きれい|pretty, clean;元気|げんき|healthy, well;有名|ゆうめい|famous;静か|しずか|quiet;何|なに|what;誰|だれ|who;どこ|どこ|where;いつ|いつ|when;なぜ|なぜ|why;いくら|いくら|how much;とても|とても|very;もう|もう|already, more;まだ|まだ|still, not yet;一緒に|いっしょに|together;一|いち|one;二|に|two;三|さん|three;十|じゅう|ten;百|ひゃく|hundred;円|えん|yen;天気|てんき|weather;雨|あめ|rain;本|ほん|book;お願いします|おねがいします|please (request)',
+KR:'저|jeo|I (humble);나|na|I (casual);사람|saram|person;친구|chingu|friend;선생님|seonsaengnim|teacher;학생|haksaeng|student;가족|gajok|family;어머니|eomeoni|mother;아버지|abeoji|father;아이|ai|child;물|mul|water;밥|bap|rice, meal;고기|gogi|meat;생선|saengseon|fish;과일|gwail|fruit;먹다|meokda|to eat;마시다|masida|to drink;가다|gada|to go;오다|oda|to come;보다|boda|to see, watch;듣다|deutda|to listen;말하다|malhada|to speak;읽다|ikda|to read;쓰다|sseuda|to write;사다|sada|to buy;하다|hada|to do;있다|itda|to exist, have;없다|eopda|to not exist;알다|alda|to know;모르다|moreuda|to not know;만나다|mannada|to meet;기다리다|gidarida|to wait;좋아하다|joahada|to like;공부|gongbu|study;일|il|work, thing;학교|hakgyo|school;회사|hoesa|company;집|jip|house, home;방|bang|room;지하철|jihacheol|subway;버스|beoseu|bus;길|gil|road, way;가게|gage|shop;나라|nara|country;도시|dosi|city;오늘|oneul|today;내일|naeil|tomorrow;어제|eoje|yesterday;지금|jigeum|now;아침|achim|morning;저녁|jeonyeok|evening;시간|sigan|time;매일|maeil|every day;주|ju|week;년|nyeon|year;크다|keuda|big;작다|jakda|small;새롭다|saeropda|new;많다|manta|many;적다|jeokda|few;좋다|jota|good;나쁘다|nappeuda|bad;비싸다|bissada|expensive;싸다|ssada|cheap;맛있다|masitda|delicious;재미있다|jaemiitda|fun;바쁘다|bappeuda|busy;어렵다|eoryeopda|difficult;쉽다|swipda|easy;예쁘다|yeppeuda|pretty;유명하다|yumyeonghada|famous;조용하다|joyonghada|quiet;무엇|mueot|what;누구|nugu|who;어디|eodi|where;언제|eonje|when;왜|wae|why;얼마|eolma|how much;아주|aju|very;이미|imi|already;아직|ajik|still, yet;같이|gachi|together;하나|hana|one (native);둘|dul|two;셋|set|three;십|sip|ten (Sino);백|baek|hundred;원|won|won (currency);날씨|nalssi|weather;비|bi|rain;책|chaek|book;전화|jeonhwa|phone call;음식|eumsik|food;돈|don|money;이름|ireum|name;주말|jumal|weekend;병원|byeongwon|hospital;한국|hanguk|Korea;감사합니다|gamsahamnida|thank you;안녕히 가세요|annyeonghi gaseyo|goodbye (to one leaving)',
+FR:'être|verb|to be;avoir|verb|to have;faire|verb|to do, make;aller|verb|to go;dire|verb|to say;pouvoir|verb|can, to be able;vouloir|verb|to want;savoir|verb|to know (facts);voir|verb|to see;venir|verb|to come;prendre|verb|to take;donner|verb|to give;parler|verb|to speak;aimer|verb|to like, love;manger|verb|to eat;boire|verb|to drink;travailler|verb|to work;habiter|verb|to live (reside);comprendre|verb|to understand;attendre|verb|to wait;acheter|verb|to buy;écrire|verb|to write;lire|verb|to read;devoir|verb|must, to owe;je|pronoun|I;tu|pronoun|you (informal);il / elle|pronoun|he / she;nous|pronoun|we;vous|pronoun|you (formal, plural);ils / elles|pronoun|they;un homme|noun m.|man;une femme|noun f.|woman;un enfant|noun m.|child;un ami / une amie|noun|friend;une famille|noun f.|family;un professeur|noun m.|teacher;une personne|noun f.|person;un jour|noun m.|day;une semaine|noun f.|week;un an / une année|noun|year;le temps|noun m.|time, weather;le matin|noun m.|morning;le soir|noun m.|evening;aujourd’hui|adverb|today;demain|adverb|tomorrow;hier|adverb|yesterday;maintenant|adverb|now;toujours|adverb|always, still;souvent|adverb|often;jamais|adverb|never;une maison|noun f.|house;un appartement|noun m.|apartment;une ville|noun f.|city;un pays|noun m.|country;une rue|noun f.|street;une école|noun f.|school;le travail|noun m.|work;le restaurant|noun m.|restaurant;la gare|noun f.|train station;un train|noun m.|train;une voiture|noun f.|car;l’eau|noun f.|water;le pain|noun m.|bread;le café|noun m.|coffee;la nourriture|noun f.|food;l’argent|noun m.|money;un livre|noun m.|book;un téléphone|noun m.|phone;une question|noun f.|question;une réponse|noun f.|answer;grand(e)|adjective|big, tall;petit(e)|adjective|small;bon / bonne|adjective|good;mauvais(e)|adjective|bad;nouveau / nouvelle|adjective|new;vieux / vieille|adjective|old;beau / belle|adjective|beautiful;facile|adjective|easy;difficile|adjective|difficult;content(e)|adjective|happy;et|conjunction|and;mais|conjunction|but;ou|conjunction|or;parce que|conjunction|because;donc|conjunction|so, therefore;avec|preposition|with;sans|preposition|without;pour|preposition|for, in order to;dans|preposition|in;sur|preposition|on;très|adverb|very;beaucoup|adverb|a lot;peu|adverb|little;bien|adverb|well;déjà|adverb|already;qui|question word|who;que / quoi|question word|what;où|question word|where;pourquoi|question word|why;comment|question word|how',
+IT:'essere|verb|to be;avere|verb|to have;fare|verb|to do, make;andare|verb|to go;dire|verb|to say;potere|verb|can, to be able;volere|verb|to want;sapere|verb|to know (facts);vedere|verb|to see;venire|verb|to come;prendere|verb|to take;dare|verb|to give;parlare|verb|to speak;amare|verb|to love;mangiare|verb|to eat;bere|verb|to drink;lavorare|verb|to work;abitare|verb|to live (reside);capire|verb|to understand;aspettare|verb|to wait;comprare|verb|to buy;scrivere|verb|to write;leggere|verb|to read;dovere|verb|must, to have to;io|pronoun|I;tu|pronoun|you (informal);lui / lei|pronoun|he / she;noi|pronoun|we;voi|pronoun|you (plural);loro|pronoun|they;l’uomo|noun m.|man;la donna|noun f.|woman;il bambino|noun m.|child;l’amico / l’amica|noun|friend;la famiglia|noun f.|family;l’insegnante|noun|teacher;la persona|noun f.|person;il giorno|noun m.|day;la settimana|noun f.|week;l’anno|noun m.|year;il tempo|noun m.|time, weather;la mattina|noun f.|morning;la sera|noun f.|evening;oggi|adverb|today;domani|adverb|tomorrow;ieri|adverb|yesterday;adesso|adverb|now;sempre|adverb|always;spesso|adverb|often;mai|adverb|never;la casa|noun f.|house;l’appartamento|noun m.|apartment;la città|noun f.|city;il paese|noun m.|country, village;la strada|noun f.|street;la scuola|noun f.|school;il lavoro|noun m.|work;il ristorante|noun m.|restaurant;la stazione|noun f.|station;il treno|noun m.|train;la macchina|noun f.|car;l’acqua|noun f.|water;il pane|noun m.|bread;il caffè|noun m.|coffee;il cibo|noun m.|food;i soldi|noun m. pl.|money;il libro|noun m.|book;il telefono|noun m.|phone;la domanda|noun f.|question;la risposta|noun f.|answer;grande|adjective|big;piccolo/a|adjective|small;buono/a|adjective|good;cattivo/a|adjective|bad;nuovo/a|adjective|new;vecchio/a|adjective|old;bello/a|adjective|beautiful;facile|adjective|easy;difficile|adjective|difficult;contento/a|adjective|happy;e|conjunction|and;ma|conjunction|but;o|conjunction|or;perché|conjunction|because, why;quindi|conjunction|so, therefore;con|preposition|with;senza|preposition|without;per|preposition|for;in|preposition|in;su|preposition|on;molto|adverb|very, a lot;poco|adverb|little;bene|adverb|well;male|adverb|badly;già|adverb|already;chi|question word|who;che cosa|question word|what;dove|question word|where;quando|question word|when;come|question word|how',
+DE:'sein|verb|to be;haben|verb|to have;werden|verb|to become;machen|verb|to do, make;gehen|verb|to go;kommen|verb|to come;sagen|verb|to say;sehen|verb|to see;wissen|verb|to know (facts);können|verb|can;wollen|verb|to want;müssen|verb|must;sprechen|verb|to speak;essen|verb|to eat;trinken|verb|to drink;arbeiten|verb|to work;wohnen|verb|to live (reside);verstehen|verb|to understand;warten|verb|to wait;kaufen|verb|to buy;schreiben|verb|to write;lesen|verb|to read;geben|verb|to give;nehmen|verb|to take;ich|pronoun|I;du|pronoun|you (informal);er / sie / es|pronoun|he / she / it;wir|pronoun|we;ihr|pronoun|you (plural);Sie|pronoun|you (formal);der Mann|noun (Männer)|man;die Frau|noun (Frauen)|woman;das Kind|noun (Kinder)|child;der Freund|noun (Freunde)|friend;die Familie|noun (Familien)|family;der Lehrer|noun (Lehrer)|teacher;die Person|noun (Personen)|person;der Tag|noun (Tage)|day;die Woche|noun (Wochen)|week;das Jahr|noun (Jahre)|year;die Zeit|noun (Zeiten)|time;der Morgen|noun|morning;der Abend|noun (Abende)|evening;heute|adverb|today;morgen|adverb|tomorrow;gestern|adverb|yesterday;jetzt|adverb|now;immer|adverb|always;oft|adverb|often;nie|adverb|never;das Haus|noun (Häuser)|house;die Wohnung|noun (Wohnungen)|apartment;die Stadt|noun (Städte)|city;das Land|noun (Länder)|country;die Straße|noun (Straßen)|street;die Schule|noun (Schulen)|school;die Arbeit|noun|work;das Restaurant|noun (Restaurants)|restaurant;der Bahnhof|noun (Bahnhöfe)|train station;der Zug|noun (Züge)|train;das Auto|noun (Autos)|car;das Wasser|noun|water;das Brot|noun (Brote)|bread;der Kaffee|noun|coffee;das Essen|noun|food, meal;das Geld|noun|money;das Buch|noun (Bücher)|book;das Telefon|noun (Telefone)|phone;die Frage|noun (Fragen)|question;die Antwort|noun (Antworten)|answer;groß|adjective|big, tall;klein|adjective|small;gut|adjective|good;schlecht|adjective|bad;neu|adjective|new;alt|adjective|old;schön|adjective|beautiful;leicht|adjective|easy, light;schwer|adjective|difficult, heavy;glücklich|adjective|happy;und|conjunction|and;aber|conjunction|but;oder|conjunction|or;weil|conjunction|because;deshalb|adverb|therefore;mit|preposition|with;ohne|preposition|without;für|preposition|for;in|preposition|in;auf|preposition|on;sehr|adverb|very;viel|adverb|a lot;wenig|adverb|little;gern|adverb|gladly (to like doing);schon|adverb|already;wer|question word|who;was|question word|what;wo|question word|where;warum|question word|why;wie|question word|how'};
+const parse=t=>(t||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const p=s.split(/\s*\|\s*|\t/);return p.length>=3?p.slice(0,3):p.length===2?[p[0],'',p[1]]:[p[0],'','']});
+const list=l=>W[l].split(';').map(s=>s.split('|')).concat(parse(V.custom[l]));
+const speak=(t,lg)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lg;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const LK={JP:[['http://www.tanos.co.uk/jlpt/jlpt5/vocab/','Tanos JLPT N5 vocabulary','full list'],['https://jlptsensei.com/jlpt-n5-vocabulary-list/','JLPT Sensei N5 vocabulary','with examples'],['https://jlptsensei.com/jlpt-n4-vocabulary-list/','JLPT Sensei N4 vocabulary','next step']],KR:[['https://krdict.korean.go.kr/eng','Learner’s Dictionary (NIKL)','official dictionary'],['https://www.google.com/search?q=TOPIK+I+vocabulary+list+pdf','TOPIK I vocabulary lists (search)','printable'],['https://talktomeinkorean.com','Talk To Me In Korean','lessons with vocabulary']],FR:[['https://www.google.com/search?q=DELF+A1+A2+vocabulaire+liste+pdf','DELF A1–A2 vocabulary lists (search)','printable'],['https://www.google.com/search?q=1000+most+common+french+words+with+english','1,000 most common French words (search)','frequency list']],IT:[['https://www.google.com/search?q=CELI+A1+A2+lessico+lista+pdf','CELI A1–A2 vocabulary lists (search)','printable'],['https://www.google.com/search?q=1000+most+common+italian+words+with+english','1,000 most common Italian words (search)','frequency list']],DE:[['https://www.google.com/search?q=Goethe-Zertifikat+A1+Wortliste+pdf','Goethe A1 Wortliste (search)','official word list'],['https://www.google.com/search?q=1000+most+common+german+words+with+english','1,000 most common German words (search)','frequency list'],['https://www.dwds.de','DWDS','dictionary']]};
+function dinfo(){const l=V.lang,all=list(l),n=V.n,days=Math.max(1,Math.ceil(all.length/n)),d=Math.min(V.day[l]||0,days-1);return{l,all,n,days,d,base:d*n,dn:V.done[l]||{}}}
+function vocab(){
+ const {l,all,n,days,d,base,dn}=dinfo(),sl=all.slice(base,base+n),lr=Object.keys(dn).filter(k=>dn[k]).length,td=sl.filter((_,i)=>dn[base+i]).length;
+ $('#vlang').innerHTML=Object.keys(LN).map(k=>`<button class='chip ${k}${k===l?' sel':''}' data-vl='${k}'>${LN[k].f} ${LN[k].n}</button>`).join('');
+ $('#vbody').innerHTML=`<div class='card'><div class='chips'><button data-vd='-1'>◀</button><b>Day ${d+1} / ${days}</b><button data-vd='1'>▶</button><button data-vd='next'>⏭ Next unlearned day</button><label class='small'>Words per day <select id='vn'>${[10,20,30,50].map(x=>`<option${x===n?' selected':''}>${x}</option>`).join('')}</select></label><label class='small'>Test me <select id='vmode'><option value='all'${V.mode==='all'?' selected':''}>Show everything</option><option value='hm'${V.mode==='hm'?' selected':''}>Hide meaning</option><option value='hw'${V.mode==='hw'?' selected':''}>Hide word</option></select></label></div><div class='bar'><i style='width:${sl.length?td/sl.length*100:0}%;background:${LN[l].c}'></i></div><p class='small'>Today ${td}/${sl.length} learned · overall ${lr}/${all.length} · ${LN[l].tag}. Tap a blurred cell to reveal it.</p><div class='wrap'><table class='vt'>${sl.map((w,i)=>`<tr><td><input type='checkbox' data-vi='${base+i}'${dn[base+i]?' checked':''}></td><td class='vw k${V.mode==='hw'?' vh':''}'>${w[0]}</td><td class='vr k${V.mode==='hw'?' vh':''}'>${w[1]||''}</td><td class='vm${V.mode==='hm'?' vh':''}'>${w[2]||''}</td><td><button data-sp='${base+i}'>🔊</button></td></tr>`).join('')}</table></div><div class='chips' style='margin-top:10px'><button data-vd='all'>✓ Mark day learned</button><button data-vd='none'>↺ Clear day</button></div></div><div class='grid' style='margin-top:14px'>${C('Add more words',`<p class='small'>Paste lines as <b>word | reading | meaning</b> (or two columns from Anki or Quizlet, separated by a tab). They are added after the built-in words for ${LN[l].n}.</p><textarea class='tkw' id='vimp' style='min-height:90px;font-size:15px' placeholder='例: 犬 | いぬ | dog'></textarea><div class='chips' style='margin-top:8px'><button data-vd='imp'>＋ Add words</button><button data-vd='clr'>🗑 Remove added words</button></div><p class='small'>${parse(V.custom[l]).length} added words so far.</p>`)}${C('Full word lists',`<ul>${(LK[l]||[]).map(x=>AK(x[0],x[1],x[2])).join('')}</ul><p class='small'>The built-in ${W[l].split(';').length} words are the most common everyday ones. Use these lists to add the rest.</p>`)}</div>`;
+}
+const MK=(s,r)=>[...s].map((c,i)=>[c,r[i]]);
+const RJ='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n'.split(' '),RD='ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po'.split(' ');
+const LAT=n=>[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c,i)=>[c+c.toLowerCase(),n.split(' ')[i]]);
+const AL={
+JP:{v:'ja-JP',f:"'Zen Maru Gothic','Noto Sans KR',sans-serif",s:[['Hiragana',MK('あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん',RJ).concat(MK('がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ',RD))],['Katakana',MK('アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン',RJ).concat(MK('ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ',RD))]]},
+KR:{v:'ko-KR',f:"'Noto Sans KR',sans-serif",s:[['Consonants',MK('ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㄲㄸㅃㅆㅉ','g/k n d/t r/l m b/p s ø/ng j ch k t p h kk tt pp ss jj'.split(' '))],['Vowels',MK('ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅔㅒㅖㅘㅙㅚㅝㅞㅟㅢ','a ya eo yeo o yo u yu eu i ae e yae ye wa wae oe wo we wi ui'.split(' '))],['Syllables ㅏ',MK('가나다라마바사아자차카타파하','ga na da ra ma ba sa a ja cha ka ta pa ha'.split(' '))],['Syllables ㅓ',MK('거너더러머버서어저처커터퍼허','geo neo deo reo meo beo seo eo jeo cheo keo teo peo heo'.split(' '))]]},
+FR:{v:'fr-FR',f:"'Patrick Hand',cursive",s:[['Alphabet',LAT('ah bay say day uh eff zhay ash ee zhee kah ell emm enn oh pay kü air ess tay ü vay doo-bluh-vay eeks ee-grek zed')],['Accents',MK('éèêëàâçîïôùûœ','ay eh eh eh ah ah s ee ee oh ü ü uh'.split(' '))]]},
+IT:{v:'it-IT',f:"'Patrick Hand',cursive",s:[['Alphabet',LAT('a bi ci di e effe gi acca i i-lunga cappa elle emme enne o pi cu erre esse ti u vu doppia-vu ics ipsilon zeta')],['Accents',MK('àèéìòù','ah eh ay ee oh oo'.split(' '))]]},
+DE:{v:'de-DE',f:"'Patrick Hand',cursive",s:[['Alphabet',LAT('ah beh tseh deh eh eff geh hah ee yot kah ell emm enn oh peh koo air ess teh oo fow veh iks üpsilon tset')],['Umlauts & ß',[['Ää','eh'],['Öö','like French “eu”'],['Üü','like French “u”'],['ß','ss']]]]}};
+const AN={JP:'🇯🇵 Japanese',KR:'🇰🇷 Korean',FR:'🇫🇷 French',IT:'🇮🇹 Italian',DE:'🇩🇪 German'};
+const HV=`<section class='sec' id='vocab' contenteditable='false'><h2>Daily vocabulary</h2><p class='sub'>The most common everyday words for each language, sorted into daily sets. 50 new words a day in every language is a lot, so pick 10–20 per language if you also study the others.</p><div class='chips' id='vlang'></div><div id='vbody'></div></section>`;
+const HA=`<section class='sec' id='alpha' contenteditable='false'><h2>Alphabets & writing practice</h2><p class='sub'>Tap a letter, trace it over the faint guide with your finger or Apple Pencil, then tap Practised. Five times turns a tile green.</p><div class='chips' id='alang'></div><div class='chips' id='aset'></div><div class='card'><div style='text-align:center'><b id='abig' class='k' style='font-size:22px'></b> <span class='small' id='alab'></span></div><div class='apad'><canvas id='ag' width='600' height='600'></canvas><canvas id='ai' width='600' height='600'></canvas></div><div class='rate' style='margin-top:10px'><button data-a='prev'>◀</button><button data-a='say'>🔊</button><button data-a='ok' class='on'>✓ Practised +1</button><button data-a='undo'>↶ Undo</button><button data-a='clear'>🗑 Clear</button><button data-a='guide'>👁 Guide</button><button data-a='next'>▶</button></div><div class='rate' style='margin-top:6px'><label class='small'>Pen <input type='range' id='apw' min='4' max='24' value='10'></label><a class='small' id='astroke' target='_blank' rel='noopener'>▶ Stroke order / handwriting video</a></div></div><div class='agrid' id='agrid' style='margin-top:14px'></div></section>`;
+const nv=$('#plan');
+if(!$('#vocab'))nv.insertAdjacentHTML('beforebegin',HV);
+if(!$('#alpha'))nv.insertAdjacentHTML('beforebegin',HA);
+document.addEventListener('click',e=>{
+ const h=e.target.closest('#vocab .vh');if(h){h.classList.remove('vh');return}
+ const b=e.target.closest('#vocab button');if(!b)return;const d=b.dataset,i=dinfo();
+ if(d.vl){V.lang=d.vl;svv();vocab()}
+ else if(d.sp!==undefined){const w=i.all[+d.sp];speak(w[0],LN[V.lang].v)}
+ else if(d.vd){const a=d.vd;
+  if(a==='-1'||a==='1'){V.day[i.l]=Math.max(0,Math.min(i.days-1,i.d+(+a)))}
+  else if(a==='next'){let f=0;for(let k=0;k<i.days;k++){if(i.all.slice(k*i.n,k*i.n+i.n).some((_,j)=>!i.dn[k*i.n+j])){f=k;break}}V.day[i.l]=f}
+  else if(a==='all'||a==='none'){V.done[i.l]=V.done[i.l]||{};i.all.slice(i.base,i.base+i.n).forEach((_,j)=>V.done[i.l][i.base+j]=a==='all')}
+  else if(a==='imp'){const t=$('#vimp').value.trim();if(t){V.custom[i.l]=(V.custom[i.l]?V.custom[i.l]+'\n':'')+t}}
+  else if(a==='clr'){ask(b,()=>{V.custom[i.l]='';svv();vocab()});return}
+  svv();vocab()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#vocab'))return;
+ if(t.dataset.vi!==undefined){const l=V.lang;V.done[l]=V.done[l]||{};V.done[l][t.dataset.vi]=t.checked;svv();vocab()}
+ else if(t.id==='vn'){V.n=+t.value;V.day[V.lang]=0;svv();vocab()}
+ else if(t.id==='vmode'){V.mode=t.value;svv();vocab()}});
+/* alphabets */
+const ag=$('#ag'),ai=$('#ai'),gx=ag.getContext('2d'),ix=ai.getContext('2d');
+let cur=null,strokes=[],drawing=null,guide=true;
+const setOf=()=>AL[V.al].s[V.as][1];
+function drawGuide(){gx.clearRect(0,0,600,600);gx.save();gx.strokeStyle='rgba(128,128,128,.4)';gx.lineWidth=2;gx.setLineDash([8,8]);gx.strokeRect(2,2,596,596);gx.beginPath();gx.moveTo(300,0);gx.lineTo(300,600);gx.moveTo(0,300);gx.lineTo(600,300);gx.stroke();gx.restore();if(guide&&cur){gx.fillStyle='rgba(128,128,128,.32)';gx.font=`${[...cur.ch].length>1?270:400}px ${AL[V.al].f}`;gx.textAlign='center';gx.textBaseline='middle';gx.fillText(cur.ch,300,[...cur.ch].length>1?310:330)}}
+function seg(a,b,w){ix.lineCap=ix.lineJoin='round';ix.strokeStyle='#4f7cff';ix.lineWidth=w*(.5+b[2]);ix.beginPath();ix.moveTo(a[0],a[1]);ix.lineTo(b[0],b[1]);ix.stroke()}
+function redraw(){ix.clearRect(0,0,600,600);strokes.forEach(s=>s.p.forEach((q,i)=>seg(i?s.p[i-1]:q,q,s.w)))}
+function grid(){const set=setOf();$('#agrid').innerHTML=set.map((t,i)=>{const n=V.wr[t[0]]||0;return `<button class='at${i===V.ai?' on':''}${n>=5?' dn':''}' data-ti='${i}'><b class='k' style='font-family:${AL[V.al].f}'>${t[0]}</b><small>${t[1]}</small>${n?`<i>×${n}</i>`:''}</button>`}).join('')}
+function pick(i){const set=setOf();V.ai=Math.max(0,Math.min(set.length-1,i));const [ch,lab]=set[V.ai];cur={ch,lab};strokes=[];ix.clearRect(0,0,600,600);$('#abig').textContent=ch;$('#alab').textContent=lab+(V.wr[ch]?'  ·  practised ×'+V.wr[ch]:'');$('#astroke').href='https://www.youtube.com/results?search_query='+encodeURIComponent(ch+(V.al==='JP'?' stroke order':V.al==='KR'?' hangul stroke order':' handwriting'));drawGuide();grid();svv()}
+function tabs(){$('#alang').innerHTML=Object.keys(AN).map(k=>`<button class='chip ${k}${k===V.al?' sel':''}' data-al='${k}'>${AN[k]}</button>`).join('');$('#aset').innerHTML=AL[V.al].s.map((s,i)=>`<button data-as='${i}'${i===V.as?" class='on'":''}>${s[0]}</button>`).join('')}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#alpha button');if(!b)return;const d=b.dataset;
+ if(d.al){V.al=d.al;V.as=0;V.ai=0;tabs();pick(0)}
+ else if(d.as!==undefined){V.as=+d.as;V.ai=0;tabs();pick(0)}
+ else if(d.ti!==undefined)pick(+d.ti);
+ else if(d.a==='prev')pick(V.ai-1);
+ else if(d.a==='next')pick(V.ai+1);
+ else if(d.a==='say'&&cur)speak([...cur.ch][0],AL[V.al].v);
+ else if(d.a==='undo'){strokes.pop();redraw()}
+ else if(d.a==='clear'){strokes=[];redraw()}
+ else if(d.a==='guide'){guide=!guide;drawGuide()}
+ else if(d.a==='ok'&&cur){V.wr[cur.ch]=(V.wr[cur.ch]||0)+1;strokes=[];redraw();pick(V.ai)}
+});
+const pos=e=>{const r=ai.getBoundingClientRect();return[(e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*600,e.pointerType==='pen'?(e.pressure||.5):.5]};
+ai.addEventListener('pointerdown',e=>{e.preventDefault();ai.setPointerCapture(e.pointerId);drawing={w:V.pw||10,p:[pos(e)]};seg(drawing.p[0],drawing.p[0],drawing.w)});
+ai.addEventListener('pointermove',e=>{if(!drawing)return;const q=pos(e),l=drawing.p[drawing.p.length-1];drawing.p.push(q);seg(l,q,drawing.w)});
+['pointerup','pointercancel'].forEach(t=>ai.addEventListener(t,()=>{if(drawing){strokes.push(drawing);drawing=null}}));
+ai.addEventListener('contextmenu',e=>e.preventDefault());
+$('#apw').addEventListener('input',e=>{V.pw=+e.target.value;svv()});
+$('#apw').value=V.pw||10;
+vocab();tabs();pick(V.ai);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawGuide);
+})();
+</script><script>
+window.ask=(btn,fn)=>{if(btn.dataset.ask){clearTimeout(+btn.dataset.ask);delete btn.dataset.ask;btn.textContent=btn._t;fn();return}btn._t=btn.textContent;btn.textContent='Tap again to confirm';btn.dataset.ask=setTimeout(()=>{delete btn.dataset.ask;btn.textContent=btn._t},3000)};
+window.toast=m=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:2000;max-width:90vw;font-size:14px';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4000)};
+</script>
+</main></body></html>
